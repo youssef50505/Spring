@@ -16,6 +16,12 @@
 - `Screenshot 2026-03-29 150752.png` - سكرين شوت من الصفحة.
 - `.hintrc` - إعداد أداة webhint اللي استخدمت وقت البناء.
 
+## لقطات الشاشة (Screenshots)
+
+<img src="docs/screenshots/home.png" alt="الصفحة الرئيسية للمرجع: العنوان، وبطاقات المحتوى، وفهرس الأقسام على اليمين" width="860">
+
+*على الديسكتوب بعرض 1350 بكسل: العنوان وبطاقات المحتوى الأربع، وفهرس الأقسام كامل على اليمين.*
+
 ## التشغيل
 
 افتح `index.html` في المتصفح.
@@ -27,7 +33,7 @@
 Everything below was run on this commit.
 
 ```bash
-npm ci            # no dependencies, this only writes the lockfile check
+# no install step: the project has no dependencies and ships no lockfile
 npm run lint      # syntax check every script
 npm run build     # publish gates, then dist/
 npm test          # 7 checks against the build and the running server

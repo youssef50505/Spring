@@ -391,6 +391,8 @@
  justify-content: center;
  }
 
+ .mobile-toggle__label { display: none; }
+
  .mobile-toggle:hover { transform: scale(1.05); }
  .mobile-toggle:active { transform: scale(0.97); }
 
@@ -1085,16 +1087,37 @@
 
  .main {
  margin-right: 0;
- padding: 0 16px 100px;
+ padding: 0 16px 48px;
  }
 
- .mobile-toggle { display: flex; }
+ /* The round button was fixed over the bottom-left corner, where it sat on top
+    of the body text. On a phone it is now a pill in the flow, above the
+    content, so it covers nothing, and the sidebar still opens from it. */
+ .mobile-toggle {
+ display: inline-flex;
+ position: static;
+ width: auto;
+ height: 40px;
+ padding: 0 14px;
+ gap: 8px;
+ margin: 8px 16px 0;
+ border-radius: var(--r-sm);
+ font-family: var(--font-arabic);
+ font-size: .85rem;
+ font-weight: 700;
+ box-shadow: none;
+ }
+ .mobile-toggle__label { display: inline; }
 
- .hero { padding: 40px 0 18px; }
+ .hero { padding: 24px 0 18px; }
 
- .hero__meta { width: 100%; flex-wrap: wrap; }
- .hero__meta-item { flex: 1; min-width: 100px; border-left: 1px solid var(--border); }
- .hero__meta-item:last-child { border-left: none; }
+ /* Four cards used to flex into a 3 + 1 row with "Java 17+" split over two
+    lines. Two even columns keep every value and label on one line. */
+ .hero__meta { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+ .hero__meta-item { min-width: 0; padding: 12px 16px; border-left: none; }
+ .hero__meta-item:nth-child(even) { border-inline-start: 1px solid var(--border); }
+ .hero__meta-item:nth-child(n+3) { border-top: 1px solid var(--border); }
+ .hero__meta-val { white-space: nowrap; }
 
  .compare-grid { grid-template-columns: 1fr; }
 
@@ -1130,7 +1153,7 @@
 .callout__icon-col:empty,
 .page-footer__emoji:empty { display: none; }
 </style>
-<meta name="build" content="a25496a 2026-12-08T07:37:03.671Z">
+<meta name="build" content="204a517 2026-12-08T09:19:12.664Z">
 </head>
 
 <body>
@@ -1152,6 +1175,7 @@
  stroke-width="2" stroke-linecap="round" aria-hidden="true">
  <path d="M4 7h16M4 12h16M4 17h16"/>
  </svg>
+ <span class="mobile-toggle__label">الفهرس</span>
 </button>
 
 
@@ -1216,19 +1240,19 @@
 </p>
 <div class="hero__meta" role="list" aria-label="إحصائيات الدليل">
 <div class="hero__meta-item" role="listitem">
-<span class="hero__meta-val">12</span>
+<span class="hero__meta-val"><bdi>12</bdi></span>
 <span class="hero__meta-lbl">موضوع رئيسي</span>
 </div>
 <div class="hero__meta-item" role="listitem">
-<span class="hero__meta-val">IoC</span>
+<span class="hero__meta-val"><bdi>IoC</bdi></span>
 <span class="hero__meta-lbl">المبدأ الأساسي</span>
 </div>
 <div class="hero__meta-item" role="listitem">
-<span class="hero__meta-val">Java 17+</span>
+<span class="hero__meta-val"><bdi>Java 17+</bdi></span>
 <span class="hero__meta-lbl">إصدار مُوصى به</span>
 </div>
 <div class="hero__meta-item" role="listitem">
-<span class="hero__meta-val">SB 3.x</span>
+<span class="hero__meta-val"><bdi>SB 3.x</bdi></span>
 <span class="hero__meta-lbl">Spring Boot</span>
 </div>
 </div>
@@ -1244,16 +1268,16 @@
 </div>
 </div>
 
-<p>زمان، عالم الجافا كان بيعاني من<strong>Java EE</strong> والـ<strong>EJB</strong> — المبرمج كان بيغرق في Boilerplate وملفات XML معقدة. Spring جه عشان يخلينا نكتب<strong>Plain Old Java Objects (POJOs)</strong> عادية ونركز في البيزنس بس.</p>
+<p>زمان، عالم الجافا كان بيعاني من <strong>Java EE</strong> والـ<strong>EJB</strong> — المبرمج كان بيغرق في Boilerplate وملفات XML معقدة. Spring جه عشان يخلينا نكتب <strong>Plain Old Java Objects (POJOs)</strong> عادية ونركز في البيزنس بس.</p>
 
 <dl class="def-list">
 <div class="def-item">
 <dt> Inversion of Control (IoC)</dt>
-<dd>بدل ما إنت اللي تعمل<code>new</code> للكلاسات بإيدك، سبرينج هو اللي بيمسك "الريموت" ويتحكم في إنشاء الأشياء وتجهيزها في حاوية سحرية اسمها<strong>ApplicationContext</strong>. إنت بتوصف محتاج إيه، وسبرينج هو اللي بينفذ.</dd>
+<dd>بدل ما إنت اللي تعمل <code>new</code> للكلاسات بإيدك، سبرينج هو اللي بيمسك "الريموت" ويتحكم في إنشاء الأشياء وتجهيزها في حاوية سحرية اسمها <strong>ApplicationContext</strong>. إنت بتوصف محتاج إيه، وسبرينج هو اللي بينفذ.</dd>
 </div>
 <div class="def-item">
 <dt> Dependency Injection (DI)</dt>
-<dd>سبرينج بيبعتلك الـ Dependencies جاهزة بدل ما تدور عليها بنفسك. الطريقة المفضلة هي<strong>Constructor Injection</strong> لأنها بتخلي الكود Testable وواضح. ده بيحل مشكلة<em>Tight Coupling</em> — يعني الكلاسات مش بتعرف تشتغل من غير بعض.</dd>
+<dd>سبرينج بيبعتلك الـ Dependencies جاهزة بدل ما تدور عليها بنفسك. الطريقة المفضلة هي <strong>Constructor Injection</strong> لأنها بتخلي الكود Testable وواضح. ده بيحل مشكلة<em>Tight Coupling</em> — يعني الكلاسات مش بتعرف تشتغل من غير بعض.</dd>
 </div>
 <div class="def-item">
 <dt> ApplicationContext</dt>
@@ -1265,7 +1289,7 @@
 <div class="callout__icon-col" aria-hidden="true"></div>
 <div class="callout__body">
 <div class="callout__title">Constructor Injection — الطريقة الصح</div>
-<p>دايماً استخدم Constructor Injection بدل<code>@Autowired</code> على الـ field. ليه؟ لأن الـ Dependencies بتبقى<code>final</code> ومحدش يقدر يغيرها، والـ Testing بقى أسهل بكتير.</p>
+<p>دايماً استخدم Constructor Injection بدل <code>@Autowired</code> على الـ field. ليه؟ لأن الـ Dependencies بتبقى <code>final</code> ومحدش يقدر يغيرها، والـ Testing بقى أسهل بكتير.</p>
 </div>
 </div>
 
@@ -1316,7 +1340,7 @@ public class OrderService {
 </div>
 </div>
 
-<p>سبرينج مش مجرد أداة — دي<strong>منظومة متكاملة</strong>. كل موديول مستقل وشغال لوحده، وممكن تجمع بينهم حسب احتياجك.</p>
+<p>سبرينج مش مجرد أداة — دي <strong>منظومة متكاملة</strong>. كل موديول مستقل وشغال لوحده، وممكن تجمع بينهم حسب احتياجك.</p>
 
 <div class="card-grid" role="list">
 <article class="card" role="listitem">
@@ -1337,7 +1361,7 @@ public class OrderService {
 <article class="card" role="listitem">
 <div class="card__icon" aria-hidden="true"></div>
 <h3 class="card__title">Spring Web MVC</h3>
-<p class="card__body">بيبني الـ REST APIs باستخدام<code>@RestController</code> وسلسلة الـ DispatcherServlet.</p>
+<p class="card__body">بيبني الـ REST APIs باستخدام <code>@RestController</code> وسلسلة الـ DispatcherServlet.</p>
 </article>
 <article class="card" role="listitem">
 <div class="card__icon" aria-hidden="true"></div>
@@ -1362,7 +1386,7 @@ public class OrderService {
 </div>
 </div>
 
-<p>سبرينج بوت هو اللي خلى التطوير بالجافا ممتع وسريع. هو<strong>Opinionated Framework</strong> — يعني مجهزلك أحسن الإعدادات مسبقاً، بس لو عايز تغير أي حاجة، إنت الأولوية.</p>
+<p>سبرينج بوت هو اللي خلى التطوير بالجافا ممتع وسريع. هو <strong>Opinionated Framework</strong> — يعني مجهزلك أحسن الإعدادات مسبقاً، بس لو عايز تغير أي حاجة، إنت الأولوية.</p>
 
 <div class="callout callout--tip">
 <div class="callout__icon-col" aria-hidden="true"></div>
@@ -1407,14 +1431,14 @@ public class MyApplication {
 <div class="callout__icon-col" aria-hidden="true"></div>
 <div class="callout__body">
 <div class="callout__title">Auto-Configuration</div>
-<p>بيلاحظ إنك حاطط<code>mysql-connector</code> في الـ POM فيقوم يظبط الـ DataSource لوحده — من غير ما تكتب سطر إعداد واحد.</p>
+<p>بيلاحظ إنك حاطط <code>mysql-connector</code> في الـ POM فيقوم يظبط الـ DataSource لوحده — من غير ما تكتب سطر إعداد واحد.</p>
 </div>
 </div>
 <div class="callout callout--info" style="margin:0">
 <div class="callout__icon-col" aria-hidden="true"></div>
 <div class="callout__body">
 <div class="callout__title">Starters</div>
-<p>بدل ما تدور على 50 مكتبة، بتنزل<code>spring-boot-starter-web</code> واحد وهو بيسحب Tomcat وJackson وSpring MVC كلهم.</p>
+<p>بدل ما تدور على 50 مكتبة، بتنزل <code>spring-boot-starter-web</code> واحد وهو بيسحب Tomcat وJackson وSpring MVC كلهم.</p>
 </div>
 </div>
 </div>
@@ -1430,7 +1454,7 @@ public class MyApplication {
 </div>
 </div>
 
-<p>المافن هو مدير المشروع اللي بيتحكم في كل الـ Dependencies والـ Build Process من خلال ملف<code>pom.xml</code>. سبرينج بوت بيستخدم<strong>Parent POM</strong> عشان يوحد نسخ المكتبات ومنحسش بـ "Dependency Hell".</p>
+<p>المافن هو مدير المشروع اللي بيتحكم في كل الـ Dependencies والـ Build Process من خلال ملف <code>pom.xml</code>. سبرينج بوت بيستخدم <strong>Parent POM</strong> عشان يوحد نسخ المكتبات ومنحسش بـ "Dependency Hell".</p>
 
 <div class="code-block" role="region" aria-label="مثال: pom.xml">
 <div class="code-block__header">
@@ -1534,7 +1558,7 @@ public class MyApplication {
 </div>
 </div>
 
-<p>سبرينج بوت بيقرأ إعداداته من<code>src/main/resources/</code>. في خيارين:<code>.properties</code> أو<code>.yml</code>. أغلب المطورين بيفضلوا الـ<strong>YAML</strong> لأنه هيراركي وواضح.</p>
+<p>سبرينج بوت بيقرأ إعداداته من <code>src/main/resources/</code>. في خيارين:<code>.properties</code> أو <code>.yml</code>. أغلب المطورين بيفضلوا الـ<strong>YAML</strong> لأنه هيراركي وواضح.</p>
 
 <div class="code-block" role="region" aria-label="مثال: application.yml">
 <div class="code-block__header">
@@ -1658,7 +1682,7 @@ public class EmailProperties {
 <td><span class="badge">@Controller</span></td>
 <td>Web Layer</td>
 <td>استقبال الـ HTTP requests</td>
-<td>مع<code>@ResponseBody</code></td>
+<td>مع <code>@ResponseBody</code></td>
 </tr>
 <tr>
 <td><span class="badge">@RestController</span></td>
@@ -1820,7 +1844,7 @@ public class UserController {
 <div class="callout__icon-col" aria-hidden="true"></div>
 <div class="callout__body">
 <div class="callout__title">Bean Validation — @Valid</div>
-<p>بتحط annotations على الـ DTO زي<code>@NotNull</code>،<code>@Size</code>،<code>@Email</code> وسبرينج بيتحقق منهم أوتوماتيك قبل ما الريكويست يوصل للـ Service.</p>
+<p>بتحط annotations على الـ DTO زي <code>@NotNull</code>،<code>@Size</code>،<code>@Email</code> وسبرينج بيتحقق منهم أوتوماتيك قبل ما الريكويست يوصل للـ Service.</p>
 </div>
 </div>
 </section>
@@ -1919,8 +1943,8 @@ public class UserService {
 <div class="callout__icon-col" aria-hidden="true"></div>
 <div class="callout__body">
 <div class="callout__title">@Transactional — مهم جداً</div>
-<p>لو عملت عمليتين كتابة في الـ service method، وواحدة فشلت، سبرينج بيعمل<strong>Rollback</strong> للاتنين معاً. مش هتلاقي حالة إن نص البيانات اتحفظ والنص التاني لأ.</p>
-<p>استخدم<code>readOnly = true</code> دايماً على الـ read methods — بيتحسن الـ performance وبيمنع التعديل بالغلط.</p>
+<p>لو عملت عمليتين كتابة في الـ service method، وواحدة فشلت، سبرينج بيعمل <strong>Rollback</strong> للاتنين معاً. مش هتلاقي حالة إن نص البيانات اتحفظ والنص التاني لأ.</p>
+<p>استخدم <code>readOnly = true</code> دايماً على الـ read methods — بيتحسن الـ performance وبيمنع التعديل بالغلط.</p>
 </div>
 </div>
 </section>
@@ -1944,7 +1968,7 @@ public class UserService {
 </div>
 <div class="def-item">
 <dt> Authorization — مسموح لك بإيه؟</dt>
-<dd>بعد ما عرفنا اليوزر مين، بنشوف عنده Role أدمن<code>ADMIN</code> ولا مستخدم عادي<code>USER</code> ونقرر يدخل الـ endpoint ده ولا لأ.</dd>
+<dd>بعد ما عرفنا اليوزر مين، بنشوف عنده Role أدمن <code>ADMIN</code> ولا مستخدم عادي <code>USER</code> ونقرر يدخل الـ endpoint ده ولا لأ.</dd>
 </div>
 </dl>
 
@@ -2004,9 +2028,9 @@ public class SecurityConfig {
 <div class="callout__body">
 <div class="callout__title">قواعد الأمان — إوعى تكسرها</div>
 <ul>
-<li>متشيلش الباسورد في الداتابيز زي ما هو — دايماً<strong>BCrypt</strong></li>
-<li>متشيلش secrets في الكود — استخدم<strong>Environment Variables</strong> أو Vault</li>
-<li>متستخدمش<code>MD5</code> أو<code>SHA-1</code> للباسوردات — ضعيفين جداً</li>
+<li>متشيلش الباسورد في الداتابيز زي ما هو — دايماً <strong>BCrypt</strong></li>
+<li>متشيلش secrets في الكود — استخدم <strong>Environment Variables</strong> أو Vault</li>
+<li>متستخدمش <code>MD5</code> أو <code>SHA-1</code> للباسوردات — ضعيفين جداً</li>
 <li>دايماً validate الـ input قبل ما يتحفظ — SQL Injection ممكن يتجاوز الـ JPA</li>
 </ul>
 </div>
@@ -2023,7 +2047,7 @@ public class SecurityConfig {
 </div>
 </div>
 
-<p>التستنج هو اللي بيخليك تنام مرتاح وإن كودك مش هيبوظ لما تعدل فيه بعدين. مبدأ<strong>AAA</strong> (Arrange-Act-Assert) هو الطريقة الصح لتنظيم كل test.</p>
+<p>التستنج هو اللي بيخليك تنام مرتاح وإن كودك مش هيبوظ لما تعدل فيه بعدين. مبدأ <strong>AAA</strong> (Arrange-Act-Assert) هو الطريقة الصح لتنظيم كل test.</p>
 
 <div class="code-block" role="region" aria-label="مثال: Unit Test بـ Mockito">
 <div class="code-block__header">
@@ -2220,7 +2244,7 @@ public class WelcomeEmailListener {
 <li><code>service/</code> — هنا<em>كل</em> اللوجيك والـ business rules</li>
 <li><code>repository/</code> — التعامل مع الداتابيز فقط</li>
 <li><code>dto/</code> — Data Transfer Objects — ماتعرضش الـ Entity</li>
-<li><code>domain/</code> أو<code>model/</code> — الـ Entities والـ Value Objects</li>
+<li><code>domain/</code> أو <code>model/</code> — الـ Entities والـ Value Objects</li>
 <li><code>exception/</code> — Custom Exceptions والـ Global Handler</li>
 <li><code>config/</code> — Security وBeans وإعدادات تانية</li>
 </ul>
@@ -2276,22 +2300,22 @@ public record ErrorResponse(String code, String message) {}</code></pre>
 <div class="callout__icon-col" aria-hidden="true"></div>
 <div class="callout__body">
 <div class="callout__title">Logging الصح</div>
-<p>استخدم<strong>SLF4J</strong> مع<strong>Logback</strong> — أو Lombok's<code>@Slf4j</code>. الـ levels:<code>DEBUG</code> للـ dev،<code>WARN/ERROR</code> للـ prod.</p>
-<p>انسى<code>System.out.println</code> نهائياً في production code.</p>
+<p>استخدم <strong>SLF4J</strong> مع <strong>Logback</strong> — أو Lombok's<code>@Slf4j</code>. الـ levels:<code>DEBUG</code> للـ dev،<code>WARN/ERROR</code> للـ prod.</p>
+<p>انسى <code>System.out.println</code> نهائياً في production code.</p>
 </div>
 </div>
 <div class="callout callout--warning" style="margin:0">
 <div class="callout__icon-col" aria-hidden="true"></div>
 <div class="callout__body">
 <div class="callout__title">لا تعمل Hardcode أبداً</div>
-<p>Credentials والـ Secrets دايماً في Environment Variables أو<strong>HashiCorp Vault</strong> أو AWS Secrets Manager.</p>
+<p>Credentials والـ Secrets دايماً في Environment Variables أو <strong>HashiCorp Vault</strong> أو AWS Secrets Manager.</p>
 </div>
 </div>
 <div class="callout callout--success" style="margin:0">
 <div class="callout__icon-col" aria-hidden="true"></div>
 <div class="callout__body">
 <div class="callout__title">اكتب Tests</div>
-<p>Target إن الـ Code Coverage يوصل<strong>80%+</strong> على الـ Service layer. الـ tests بتوفر وقت في الـ maintenance بعدين.</p>
+<p>Target إن الـ Code Coverage يوصل <strong>80%+</strong> على الـ Service layer. الـ tests بتوفر وقت في الـ maintenance بعدين.</p>
 </div>
 </div>
 <div class="callout callout--tip" style="margin:0">

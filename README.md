@@ -62,6 +62,10 @@ curl -fsS http://localhost:8080/healthz
 
 Any static host also works: publish `dist/`.
 
+## قواعد الواجهة
+
+- مفيش إيموجي في الواجهة خالص. الأيقونات كلها SVG inline بـ `aria-hidden="true"`، فمش محتاجة خط ولا بتتأثر بحجم الخط.
+
 ## Changelog
 
 ### 1.1.0

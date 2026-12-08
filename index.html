@@ -391,6 +391,8 @@
  justify-content: center;
  }
 
+ .mobile-toggle__label { display: none; }
+
  .mobile-toggle:hover { transform: scale(1.05); }
  .mobile-toggle:active { transform: scale(0.97); }
 
@@ -1085,16 +1087,37 @@
 
  .main {
  margin-right: 0;
- padding: 0 16px 100px;
+ padding: 0 16px 48px;
  }
 
- .mobile-toggle { display: flex; }
+ /* The round button was fixed over the bottom-left corner, where it sat on top
+    of the body text. On a phone it is now a pill in the flow, above the
+    content, so it covers nothing, and the sidebar still opens from it. */
+ .mobile-toggle {
+ display: inline-flex;
+ position: static;
+ width: auto;
+ height: 40px;
+ padding: 0 14px;
+ gap: 8px;
+ margin: 8px 16px 0;
+ border-radius: var(--r-sm);
+ font-family: var(--font-arabic);
+ font-size: .85rem;
+ font-weight: 700;
+ box-shadow: none;
+ }
+ .mobile-toggle__label { display: inline; }
 
- .hero { padding: 40px 0 18px; }
+ .hero { padding: 24px 0 18px; }
 
- .hero__meta { width: 100%; flex-wrap: wrap; }
- .hero__meta-item { flex: 1; min-width: 100px; border-left: 1px solid var(--border); }
- .hero__meta-item:last-child { border-left: none; }
+ /* Four cards used to flex into a 3 + 1 row with "Java 17+" split over two
+    lines. Two even columns keep every value and label on one line. */
+ .hero__meta { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+ .hero__meta-item { min-width: 0; padding: 12px 16px; border-left: none; }
+ .hero__meta-item:nth-child(even) { border-inline-start: 1px solid var(--border); }
+ .hero__meta-item:nth-child(n+3) { border-top: 1px solid var(--border); }
+ .hero__meta-val { white-space: nowrap; }
 
  .compare-grid { grid-template-columns: 1fr; }
 
@@ -1151,6 +1174,7 @@
  stroke-width="2" stroke-linecap="round" aria-hidden="true">
  <path d="M4 7h16M4 12h16M4 17h16"/>
  </svg>
+ <span class="mobile-toggle__label">الفهرس</span>
 </button>
 
 <!-- ════════════════ SIDEBAR ════════════════ -->

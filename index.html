@@ -1,2161 +1,2168 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="الدليل الشامل لـ Spring و Spring Boot بالعامية المصرية" />
-  <title>Spring Master — الدليل الشامل</title>
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@300;400;500;600;700;800;900&family=Readex+Pro:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
-
-  <!-- Prism Tomorrow Night theme -->
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
-
-  <style>
-    /* ══════════════════════════════════════════
-       DESIGN TOKENS
-    ══════════════════════════════════════════ */
-    :root {
-      /* Palette — Phosphor Green on Carbon Dark */
-      --c-void:      #09090b;
-      --c-carbon:    #111113;
-      --c-surface:   #18181b;
-      --c-overlay:   #222226;
-      --c-rim:       #2e2e34;
-      --c-muted:     #71717a;
-      --c-soft:      #a1a1aa;
-      --c-base:      #e4e4e7;
-      --c-bright:    #fafafa;
-
-      --c-green-dim: #166534;
-      --c-green:     #22c55e;
-      --c-green-hi:  #4ade80;
-      --c-green-glow:rgba(34,197,94,.18);
-      --c-green-rim: rgba(34,197,94,.25);
-
-      --c-amber:     #f59e0b;
-      --c-amber-dim: rgba(245,158,11,.12);
-      --c-sky:       #38bdf8;
-      --c-sky-dim:   rgba(56,189,248,.12);
-      --c-rose:      #f87171;
-      --c-rose-dim:  rgba(248,113,113,.12);
-      --c-violet:    #a78bfa;
-      --c-violet-dim:rgba(167,139,250,.12);
-
-      /* Semantics */
-      --bg:        var(--c-void);
-      --bg-2:      var(--c-carbon);
-      --bg-3:      var(--c-surface);
-      --bg-4:      var(--c-overlay);
-      --border:    var(--c-rim);
-      --text:      var(--c-base);
-      --text-hi:   var(--c-bright);
-      --text-lo:   var(--c-soft);
-      --text-mute: var(--c-muted);
-      --primary:   var(--c-green);
-      --primary-lo:var(--c-green-dim);
-      --primary-hi:var(--c-green-hi);
-
-      /* Typography */
-      --font-arabic: 'Noto Kufi Arabic', 'Readex Pro', system-ui, sans-serif;
-      --font-display:'Readex Pro', 'Noto Kufi Arabic', sans-serif;
-      --font-mono:   'JetBrains Mono', 'Consolas', 'Monaco', monospace;
-
-      /* Layout */
-      --sidebar-w:  280px;
-      --content-max:860px;
-
-      /* Anim */
-      --ease:      cubic-bezier(.22,1,.36,1);
-      --t-fast:    0.15s var(--ease);
-      --t-mid:     0.3s  var(--ease);
-      --t-slow:    0.6s  var(--ease);
-
-      /* Radius */
-      --r-sm:  6px;
-      --r-md:  10px;
-      --r-lg:  16px;
-      --r-xl:  22px;
-    }
-
-    /* Light theme override */
-    [data-theme="light"] {
-      --c-void:    #f1f5f9;
-      --c-carbon:  #ffffff;
-      --c-surface: #f8fafc;
-      --c-overlay: #f1f5f9;
-      --c-rim:     #e2e8f0;
-      --c-muted:   #94a3b8;
-      --c-soft:    #64748b;
-      --c-base:    #334155;
-      --c-bright:  #0f172a;
-
-      --c-green:     #16a34a;
-      --c-green-hi:  #15803d;
-      --c-green-glow:rgba(22,163,74,.1);
-      --c-green-rim: rgba(22,163,74,.2);
-      --c-green-dim: #dcfce7;
-    }
-
-    /* ══════════════════════════════════════════
-       RESET & BASE
-    ══════════════════════════════════════════ */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 2rem;
-      font-size: 16px;
-      text-size-adjust: 100%;
-      -webkit-text-size-adjust: 100%;
-    }
-
-    body {
-      font-family: var(--font-arabic);
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.75;
-      transition: background-color var(--t-mid), color var(--t-mid);
-      overflow-x: hidden;
-    }
-
-    /* Grain overlay for texture */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      opacity: .025;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      background-size: 180px;
-    }
-
-    [data-theme="light"] body::before { opacity: .018; }
-
-    ::selection {
-      background: var(--c-green-glow);
-      color: var(--primary);
-    }
-
-    /* Skip link */
-    .skip-link {
-      position: absolute;
-      top: -999px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--primary);
-      color: #000;
-      padding: 8px 20px;
-      border-radius: 0 0 var(--r-md) var(--r-md);
-      font-weight: 700;
-      font-size: .9rem;
-      z-index: 9999;
-      transition: top var(--t-fast);
-    }
-
-    .skip-link:focus { top: 0; }
-
-    /* ══════════════════════════════════════════
-       SIDEBAR
-    ══════════════════════════════════════════ */
-    .sidebar {
-      position: fixed;
-      top: 0;
-      right: 0;
-      width: var(--sidebar-w);
-      height: 100dvh;
-      background: var(--bg-2);
-      border-left: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      z-index: 200;
-      transition: transform var(--t-mid), box-shadow var(--t-mid);
-      overflow: hidden;
-    }
-
-    /* Brand */
-    .sidebar__brand {
-      padding: 24px 18px 18px;
-      border-bottom: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-
-    .brand__mark {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      text-decoration: none;
-    }
-
-    .brand__logo {
-      width: 40px;
-      height: 40px;
-      border-radius: var(--r-md);
-      background: linear-gradient(135deg, var(--c-green-dim) 0%, var(--c-green) 100%);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      font-size: 1.3rem;
-      position: relative;
-      box-shadow: 0 0 0 1px var(--c-green-rim), 0 8px 24px var(--c-green-glow);
-    }
-
-    [data-theme="light"] .brand__logo {
-      background: linear-gradient(135deg, #16a34a, #22c55e);
-    }
-
-    .brand__text-name {
-      font-family: var(--font-display);
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--text-hi);
-      line-height: 1.2;
-      letter-spacing: -.2px;
-    }
-
-    .brand__text-sub {
-      font-size: .72rem;
-      color: var(--text-mute);
-      font-weight: 400;
-    }
-
-    /* Progress bar */
-    .read-progress {
-      height: 2px;
-      background: var(--border);
-      position: relative;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .read-progress__bar {
-      position: absolute;
-      top: 0; left: 0;
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(to left, var(--primary), var(--c-sky));
-      transition: width .1s linear;
-    }
-
-    /* Nav */
-    .sidebar__nav {
-      flex: 1;
-      overflow-y: auto;
-      padding: 10px 10px;
-      scrollbar-width: thin;
-      scrollbar-color: var(--border) transparent;
-    }
-
-    .sidebar__nav::-webkit-scrollbar { width: 3px; }
-    .sidebar__nav::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
-
-    .nav__group-label {
-      font-size: .65rem;
-      font-weight: 600;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--text-mute);
-      padding: 14px 8px 5px;
-      -webkit-user-select: none;
-      user-select: none;
-    }
-
-    .nav__link {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding: 7px 9px;
-      border-radius: var(--r-sm);
-      text-decoration: none;
-      color: var(--text-lo);
-      font-size: .875rem;
-      font-weight: 500;
-      transition: background var(--t-fast), color var(--t-fast);
-      position: relative;
-      direction: rtl;
-      line-height: 1.3;
-    }
-
-    .nav__link:hover {
-      background: var(--bg-3);
-      color: var(--text);
-    }
-
-    .nav__link.is-active {
-      background: var(--c-green-glow);
-      color: var(--primary);
-      font-weight: 600;
-    }
-
-    .nav__link.is-active::before {
-      content: '';
-      position: absolute;
-      right: 0; top: 20%; bottom: 20%;
-      width: 3px;
-      background: var(--primary);
-      border-radius: 2px 0 0 2px;
-    }
-
-    .nav__icon {
-      width: 22px;
-      height: 22px;
-      border-radius: 5px;
-      background: var(--bg-4);
-      display: grid;
-      place-items: center;
-      font-size: .78rem;
-      flex-shrink: 0;
-      transition: background var(--t-fast);
-    }
-
-    .nav__link.is-active .nav__icon,
-    .nav__link:hover .nav__icon {
-      background: var(--c-green-glow);
-    }
-
-    .nav__num {
-      margin-right: auto;
-      font-family: var(--font-mono);
-      font-size: .65rem;
-      color: var(--text-mute);
-      font-weight: 400;
-      opacity: .7;
-      direction: ltr;
-    }
-
-    /* Sidebar footer */
-    .sidebar__footer {
-      padding: 12px;
-      border-top: 1px solid var(--border);
-      flex-shrink: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .theme-toggle {
-      width: 100%;
-      padding: 9px 14px;
-      background: var(--bg-3);
-      border: 1px solid var(--border);
-      border-radius: var(--r-sm);
-      color: var(--text-lo);
-      font-family: var(--font-arabic);
-      font-size: .82rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: all var(--t-fast);
-    }
-
-    .theme-toggle:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      background: var(--c-green-glow);
-    }
-
-    .theme-toggle:focus-visible {
-      outline: 2px solid var(--primary);
-      outline-offset: 2px;
-    }
-
-    /* ══════════════════════════════════════════
-       MOBILE TOGGLE
-    ══════════════════════════════════════════ */
-    .mobile-toggle {
-      display: none;
-      position: fixed;
-      bottom: 24px;
-      left: 20px;
-      z-index: 250;
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: #000;
-      border: none;
-      font-size: 1.25rem;
-      cursor: pointer;
-      box-shadow: 0 4px 24px var(--c-green-glow), 0 0 0 1px var(--c-green-rim);
-      transition: transform var(--t-fast), box-shadow var(--t-fast);
-      align-items: center;
-      justify-content: center;
-    }
-
-    .mobile-toggle:hover { transform: scale(1.05); }
-    .mobile-toggle:active { transform: scale(0.97); }
-
-    .overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,.7);
-      z-index: 190;
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-    }
-
-    /* ══════════════════════════════════════════
-       MAIN LAYOUT
-    ══════════════════════════════════════════ */
-    .main {
-      margin-right: var(--sidebar-w);
-      padding: 0 clamp(18px, 5vw, 64px) 100px;
-      position: relative;
-      z-index: 1;
-    }
-
-    /* ══════════════════════════════════════════
-       HERO
-    ══════════════════════════════════════════ */
-    .hero {
-      padding: 72px 0 60px;
-      position: relative;
-    }
-
-    /* Decorative grid lines */
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(to left, var(--border) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-      background-size: 48px 48px;
-      opacity: .35;
-      mask-image: radial-gradient(ellipse 70% 80% at 50% 50%, black, transparent);
-      pointer-events: none;
-    }
-
-    [data-theme="light"] .hero::before { opacity: .2; }
-
-    .hero__badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--c-green-glow);
-      border: 1px solid var(--c-green-rim);
-      color: var(--primary);
-      padding: 5px 14px 5px 10px;
-      border-radius: 100px;
-      font-size: .78rem;
-      font-weight: 600;
-      margin-bottom: 24px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero__badge-dot {
-      width: 7px;
-      height: 7px;
-      background: var(--primary);
-      border-radius: 50%;
-      box-shadow: 0 0 0 3px var(--c-green-glow);
-      animation: pulse-dot 2.4s ease-in-out infinite;
-    }
-
-    @keyframes pulse-dot {
-      0%, 100% { box-shadow: 0 0 0 3px var(--c-green-glow); }
-      50% { box-shadow: 0 0 0 6px transparent; }
-    }
-
-    .hero__h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 5vw, 3.25rem);
-      font-weight: 800;
-      line-height: 1.15;
-      color: var(--text-hi);
-      letter-spacing: -.5px;
-      margin-bottom: 18px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero__h1 mark {
-      background: none;
-      color: var(--primary);
-      position: relative;
-    }
-
-    .hero__h1 mark::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      right: 0; left: 0;
-      height: 3px;
-      background: linear-gradient(to left, var(--primary), transparent);
-      border-radius: 2px;
-      opacity: .6;
-    }
-
-    .hero__desc {
-      font-size: 1.05rem;
-      color: var(--text-lo);
-      line-height: 1.8;
-      max-width: 600px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero__meta {
-      display: flex;
-      gap: 0;
-      margin-top: 36px;
-      border: 1px solid var(--border);
-      border-radius: var(--r-lg);
-      overflow: hidden;
-      width: fit-content;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero__meta-item {
-      padding: 14px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      border-left: 1px solid var(--border);
-    }
-
-    .hero__meta-item:last-child { border-left: none; }
-
-    .hero__meta-val {
-      font-family: var(--font-mono);
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    .hero__meta-lbl {
-      font-size: .72rem;
-      color: var(--text-mute);
-      white-space: nowrap;
-    }
-
-    /* ══════════════════════════════════════════
-       SECTION BASE
-    ══════════════════════════════════════════ */
-    .section {
-      padding: 60px 0;
-      border-bottom: 1px solid var(--border);
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity var(--t-slow), transform var(--t-slow);
-    }
-
-    .section.is-visible {
-      opacity: 1;
-      transform: none;
-    }
-
-    /* Section header */
-    .section__header {
-      display: flex;
-      align-items: flex-start;
-      gap: 16px;
-      margin-bottom: 32px;
-    }
-
-    .section__num {
-      flex-shrink: 0;
-      margin-top: 4px;
-      font-family: var(--font-mono);
-      font-size: .7rem;
-      font-weight: 700;
-      color: var(--primary);
-      background: var(--c-green-glow);
-      border: 1px solid var(--c-green-rim);
-      border-radius: var(--r-sm);
-      padding: 3px 8px;
-      direction: ltr;
-      letter-spacing: .04em;
-    }
-
-    .section__titles { flex: 1; }
-
-    .section__h2 {
-      font-family: var(--font-display);
-      font-size: 1.65rem;
-      font-weight: 700;
-      color: var(--text-hi);
-      line-height: 1.3;
-      letter-spacing: -.3px;
-    }
-
-    .section__sub {
-      font-size: .82rem;
-      color: var(--text-mute);
-      margin-top: 4px;
-      font-family: var(--font-mono);
-      direction: ltr;
-      text-align: right;
-    }
-
-    /* Body text */
-    .section p,
-    .section li {
-      font-size: 1rem;
-      line-height: 1.9;
-      color: var(--text);
-      margin-bottom: 14px;
-    }
-
-    .section li { margin-bottom: 8px; }
-
-    .section ul,
-    .section ol {
-      padding-right: 20px;
-      padding-left: 0;
-      margin-bottom: 18px;
-    }
-
-    li::marker { color: var(--primary); font-weight: 700; }
-
-    strong {
-      color: var(--primary-hi);
-      font-weight: 700;
-    }
-
-    [data-theme="light"] strong { color: var(--c-green-hi); }
-
-    /* ══════════════════════════════════════════
-       INLINE CODE
-    ══════════════════════════════════════════ */
-    :not(pre) > code {
-      font-family: var(--font-mono);
-      font-size: .85em;
-      background: var(--bg-4);
-      border: 1px solid var(--border);
-      padding: 1px 6px;
-      border-radius: 4px;
-      color: var(--primary-hi);
-      direction: ltr;
-      display: inline-block;
-      vertical-align: middle;
-    }
-
-    [data-theme="light"] :not(pre) > code { color: var(--c-green-hi); }
-
-    /* ══════════════════════════════════════════
-       CODE BLOCKS
-    ══════════════════════════════════════════ */
-    .code-block {
-      margin: 22px 0;
-      border-radius: var(--r-md);
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #0d1117;
-    }
-
-    .code-block__header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 16px;
-      background: #161b22;
-      border-bottom: 1px solid #21262d;
-      direction: ltr;
-    }
-
-    .code-block__dots {
-      display: flex;
-      gap: 6px;
-    }
-
-    .code-block__dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-    }
-
-    .code-block__dot--red   { background: #ff5f57; }
-    .code-block__dot--amber { background: #febc2e; }
-    .code-block__dot--green { background: #28c840; }
-
-    .code-block__lang {
-      font-family: var(--font-mono);
-      font-size: .7rem;
-      color: #7d8590;
-      font-weight: 500;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-    }
-
-    .code-block__copy {
-      background: transparent;
-      border: 1px solid #30363d;
-      color: #7d8590;
-      padding: 3px 10px;
-      border-radius: 4px;
-      font-size: .7rem;
-      font-family: var(--font-mono);
-      cursor: pointer;
-      transition: all var(--t-fast);
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .code-block__copy:hover { border-color: var(--c-green); color: var(--c-green); }
-    .code-block__copy.is-copied { border-color: var(--c-green); color: var(--c-green); background: var(--c-green-glow); }
-
-    pre[class*="language-"] {
-      margin: 0 !important;
-      padding: 18px 20px !important;
-      border-radius: 0 !important;
-      font-size: .875rem !important;
-      line-height: 1.7 !important;
-      font-family: var(--font-mono) !important;
-      background: #0d1117 !important;
-      direction: ltr !important;
-      text-align: left !important;
-      overflow-x: auto;
-    }
-
-    code[class*="language-"] {
-      direction: ltr !important;
-      text-align: left !important;
-      font-family: var(--font-mono) !important;
-    }
-
-    /* File label comment */
-    .code-file-label {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: .7rem;
-      color: var(--text-mute);
-      border: 1px solid var(--border);
-      border-radius: var(--r-sm) var(--r-sm) 0 0;
-      padding: 3px 12px;
-      background: var(--bg-3);
-      margin-bottom: -1px;
-      position: relative;
-      z-index: 1;
-      direction: ltr;
-    }
-
-    /* ══════════════════════════════════════════
-       CALLOUT / ALERT CARDS
-    ══════════════════════════════════════════ */
-    .callout {
-      border-radius: var(--r-md);
-      padding: 16px 18px 16px 18px;
-      margin: 18px 0;
-      border: 1px solid;
-      display: flex;
-      gap: 14px;
-    }
-
-    .callout__icon-col {
-      flex-shrink: 0;
-      width: 26px;
-      margin-top: 1px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      font-size: 1rem;
-    }
-
-    .callout__body { flex: 1; }
-
-    .callout__title {
-      font-weight: 700;
-      font-size: .9rem;
-      margin-bottom: 7px;
-    }
-
-    .callout p, .callout li {
-      font-size: .9rem !important;
-      margin-bottom: 6px !important;
-      line-height: 1.7 !important;
-    }
-
-    .callout ul { margin-bottom: 4px; }
-
-    /* Variants */
-    .callout--info   { background: var(--c-sky-dim);    border-color: rgba(56,189,248,.25);  }
-    .callout--info   .callout__title { color: var(--c-sky); }
-
-    .callout--success{ background: var(--c-green-glow); border-color: var(--c-green-rim);    }
-    .callout--success .callout__title { color: var(--primary); }
-
-    .callout--warning{ background: var(--c-amber-dim);  border-color: rgba(245,158,11,.25);  }
-    .callout--warning .callout__title { color: var(--c-amber); }
-
-    .callout--danger { background: var(--c-rose-dim);   border-color: rgba(248,113,113,.25); }
-    .callout--danger .callout__title { color: var(--c-rose); }
-
-    .callout--tip    { background: var(--c-violet-dim); border-color: rgba(167,139,250,.25); }
-    .callout--tip    .callout__title { color: var(--c-violet); }
-
-    /* ══════════════════════════════════════════
-       BADGE / ANNOTATION PILLS
-    ══════════════════════════════════════════ */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      font-family: var(--font-mono);
-      font-size: .8rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 4px;
-      direction: ltr;
-      vertical-align: middle;
-      background: var(--c-green-glow);
-      color: var(--primary);
-      border: 1px solid var(--c-green-rim);
-    }
-
-    .badge--sky    { background: var(--c-sky-dim);    color: var(--c-sky);    border-color: rgba(56,189,248,.25); }
-    .badge--amber  { background: var(--c-amber-dim);  color: var(--c-amber);  border-color: rgba(245,158,11,.25); }
-    .badge--violet { background: var(--c-violet-dim); color: var(--c-violet); border-color: rgba(167,139,250,.25); }
-
-    /* Annotation group (flow of badges) */
-    .annotations {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 16px 0;
-      direction: rtl;
-    }
-
-    /* ══════════════════════════════════════════
-       TABLE
-    ══════════════════════════════════════════ */
-    .table-wrap {
-      overflow-x: auto;
-      margin: 20px 0;
-      border-radius: var(--r-md);
-      border: 1px solid var(--border);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: .88rem;
-    }
-
-    thead tr { background: var(--bg-3); }
-
-    thead th {
-      padding: 11px 16px;
-      font-weight: 700;
-      color: var(--text-hi);
-      font-size: .75rem;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      border-bottom: 2px solid var(--border);
-      text-align: right;
-      font-family: var(--font-mono);
-      white-space: nowrap;
-    }
-
-    tbody tr { transition: background var(--t-fast); }
-    tbody tr:hover { background: var(--bg-3); }
-
-    tbody td {
-      padding: 10px 16px;
-      border-bottom: 1px solid var(--border);
-      color: var(--text);
-      text-align: right;
-      vertical-align: middle;
-      line-height: 1.5;
-    }
-
-    tbody tr:last-child td { border-bottom: none; }
-
-    /* ══════════════════════════════════════════
-       CARDS GRID
-    ══════════════════════════════════════════ */
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 12px;
-      margin: 20px 0;
-    }
-
-    .card {
-      background: var(--bg-2);
-      border: 1px solid var(--border);
-      border-radius: var(--r-md);
-      padding: 18px;
-      transition: border-color var(--t-fast), transform var(--t-fast), box-shadow var(--t-fast);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .card::before {
-      content: '';
-      position: absolute;
-      top: 0; right: 0; left: 0;
-      height: 2px;
-      background: linear-gradient(to left, var(--primary), transparent);
-      opacity: 0;
-      transition: opacity var(--t-fast);
-    }
-
-    .card:hover {
-      border-color: var(--c-green-rim);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0,0,0,.2);
-    }
-
-    .card:hover::before { opacity: 1; }
-
-    .card__icon {
-      font-size: 1.4rem;
-      margin-bottom: 10px;
-      line-height: 1;
-    }
-
-    .card__title {
-      font-weight: 700;
-      font-size: .95rem;
-      color: var(--text-hi);
-      margin-bottom: 6px;
-      font-family: var(--font-display);
-    }
-
-    .card__body {
-      font-size: .83rem;
-      color: var(--text-lo);
-      line-height: 1.65;
-      margin: 0;
-    }
-
-    /* ══════════════════════════════════════════
-       STEP TIMELINE
-    ══════════════════════════════════════════ */
-    .steps {
-      position: relative;
-      margin: 22px 0;
-    }
-
-    .steps::before {
-      content: '';
-      position: absolute;
-      right: 17px;
-      top: 18px;
-      bottom: 18px;
-      width: 1px;
-      background: linear-gradient(to bottom, var(--primary), var(--border));
-    }
-
-    .step {
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-      direction: rtl;
-      padding: 12px 0;
-    }
-
-    .step__node {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--bg-2);
-      display: grid;
-      place-items: center;
-      font-family: var(--font-mono);
-      font-size: .72rem;
-      font-weight: 700;
-      color: var(--text-mute);
-      flex-shrink: 0;
-      position: relative;
-      z-index: 1;
-      transition: all var(--t-fast);
-    }
-
-    .step:hover .step__node {
-      border-color: var(--primary);
-      color: var(--primary);
-      background: var(--c-green-glow);
-      box-shadow: 0 0 0 4px var(--c-green-glow);
-    }
-
-    .step__content { padding-top: 5px; flex: 1; }
-
-    .step__cmd {
-      font-family: var(--font-mono);
-      font-size: .9rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 3px;
-    }
-
-    .step__desc {
-      font-size: .85rem;
-      color: var(--text-lo);
-      margin: 0;
-    }
-
-    /* ══════════════════════════════════════════
-       COMPARISON 2-COL
-    ══════════════════════════════════════════ */
-    .compare-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin: 20px 0;
-    }
-
-    /* ══════════════════════════════════════════
-       DEFINITION LIST (term cards)
-    ══════════════════════════════════════════ */
-    .def-list { margin: 18px 0; }
-
-    .def-item {
-      border: 1px solid var(--border);
-      border-radius: var(--r-md);
-      padding: 16px 18px;
-      margin-bottom: 10px;
-      background: var(--bg-2);
-      transition: border-color var(--t-fast);
-    }
-
-    .def-item:hover { border-color: var(--c-green-rim); }
-
-    .def-item dt {
-      font-weight: 700;
-      color: var(--text-hi);
-      margin-bottom: 5px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: .95rem;
-    }
-
-    .def-item dd {
-      font-size: .9rem;
-      color: var(--text-lo);
-      line-height: 1.7;
-      margin: 0;
-    }
-
-    /* ══════════════════════════════════════════
-       PAGE FOOTER
-    ══════════════════════════════════════════ */
-    .page-footer {
-      border-top: 1px solid var(--border);
-      margin-top: 60px;
-      padding: 48px 0;
-      text-align: center;
-    }
-
-    .page-footer__emoji {
-      font-size: 2rem;
-      margin-bottom: 12px;
-      display: block;
-    }
-
-    .page-footer p {
-      color: var(--text-mute);
-      font-size: .9rem;
-      line-height: 1.8;
-    }
-
-    .page-footer strong { color: var(--primary); }
-
-    /* ══════════════════════════════════════════
-       RESPONSIVE
-    ══════════════════════════════════════════ */
-    @media (max-width: 900px) {
-      .sidebar {
-        transform: translateX(101%);
-        box-shadow: none;
-      }
-
-      .sidebar.is-open {
-        transform: translateX(0);
-        box-shadow: -16px 0 48px rgba(0,0,0,.5);
-      }
-
-      .overlay.is-visible { display: block; }
-
-      .main {
-        margin-right: 0;
-        padding: 0 16px 100px;
-      }
-
-      .mobile-toggle { display: flex; }
-
-      .hero { padding: 48px 0 40px; }
-
-      .hero__meta { width: 100%; flex-wrap: wrap; }
-      .hero__meta-item { flex: 1; min-width: 100px; border-left: 1px solid var(--border); }
-      .hero__meta-item:last-child { border-left: none; }
-
-      .compare-grid { grid-template-columns: 1fr; }
-
-      .section { padding: 44px 0; }
-    }
-
-    @media (max-width: 500px) {
-      .hero__h1 { font-size: 1.7rem; }
-      .card-grid { grid-template-columns: 1fr; }
-    }
-
-    /* ══════════════════════════════════════════
-       UTILITY
-    ══════════════════════════════════════════ */
-    .mt-4  { margin-top: 16px; }
-    .mt-6  { margin-top: 24px; }
-    .gap-y { display: flex; flex-direction: column; gap: 12px; }
-
-    /* Loading shimmer on hero */
-    @keyframes shimmer {
-      from { opacity: .5; }
-      to   { opacity: 1; }
-    }
-
-    .hero__badge { animation: shimmer 2.5s ease-in-out infinite alternate; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="الدليل الشامل لـ Spring و Spring Boot بالعامية المصرية" />
+<title>Spring Master — الدليل الشامل</title>
+
+<!-- Fonts -->
+<link rel="stylesheet" href="css/fonts.css">
+
+<!-- Prism Tomorrow Night theme -->
+<link href="assets/vendor/prism-tomorrow.min.css" rel="stylesheet" />
+
+<style>
+ /* ══════════════════════════════════════════
+ DESIGN TOKENS
+ ══════════════════════════════════════════ */
+ :root {
+ /* Palette — Phosphor Green on Carbon Dark */
+ --c-void: #09090b;
+ --c-carbon: #111113;
+ --c-surface: #18181b;
+ --c-overlay: #222226;
+ --c-rim: #2e2e34;
+ --c-muted: #71717a;
+ --c-soft: #a1a1aa;
+ --c-base: #e4e4e7;
+ --c-bright: #fafafa;
+
+ --c-green-dim: #166534;
+ --c-green: #22c55e;
+ --c-green-hi: #4ade80;
+ --c-green-glow:rgba(34,197,94,.18);
+ --c-green-rim: rgba(34,197,94,.25);
+
+ --c-amber: #f59e0b;
+ --c-amber-dim: rgba(245,158,11,.12);
+ --c-sky: #38bdf8;
+ --c-sky-dim: rgba(56,189,248,.12);
+ --c-rose: #f87171;
+ --c-rose-dim: rgba(248,113,113,.12);
+ --c-violet: #a78bfa;
+ --c-violet-dim:rgba(167,139,250,.12);
+
+ /* Semantics */
+ --bg: var(--c-void);
+ --bg-2: var(--c-carbon);
+ --bg-3: var(--c-surface);
+ --bg-4: var(--c-overlay);
+ --border: var(--c-rim);
+ --text: var(--c-base);
+ --text-hi: var(--c-bright);
+ --text-lo: var(--c-soft);
+ --text-mute: var(--c-muted);
+ --primary: var(--c-green);
+ --primary-lo:var(--c-green-dim);
+ --primary-hi:var(--c-green-hi);
+
+ /* Typography */
+ --font-arabic: 'Noto Kufi Arabic', 'Readex Pro', system-ui, sans-serif;
+ --font-display:'Readex Pro', 'Noto Kufi Arabic', sans-serif;
+ --font-mono: 'JetBrains Mono', 'Consolas', 'Monaco', monospace;
+
+ /* Layout */
+ --sidebar-w: 280px;
+ --content-max:860px;
+
+ /* Anim */
+ --ease: cubic-bezier(.22,1,.36,1);
+ --t-fast: 0.15s var(--ease);
+ --t-mid: 0.3s var(--ease);
+ --t-slow: 0.6s var(--ease);
+
+ /* Radius */
+ --r-sm: 6px;
+ --r-md: 10px;
+ --r-lg: 16px;
+ --r-xl: 22px;
+ }
+
+ /* Light theme override */
+ [data-theme="light"] {
+ --c-void: #f1f5f9;
+ --c-carbon: #ffffff;
+ --c-surface: #f8fafc;
+ --c-overlay: #f1f5f9;
+ --c-rim: #e2e8f0;
+ --c-muted: #94a3b8;
+ --c-soft: #64748b;
+ --c-base: #334155;
+ --c-bright: #0f172a;
+
+ --c-green: #16a34a;
+ --c-green-hi: #15803d;
+ --c-green-glow:rgba(22,163,74,.1);
+ --c-green-rim: rgba(22,163,74,.2);
+ --c-green-dim: #dcfce7;
+ }
+
+ /* ══════════════════════════════════════════
+ RESET & BASE
+ ══════════════════════════════════════════ */
+ *, *::before, *::after {
+ box-sizing: border-box;
+ margin: 0;
+ padding: 0;
+ }
+
+ html {
+ scroll-behavior: smooth;
+ scroll-padding-top: 2rem;
+ font-size: 16px;
+ text-size-adjust: 100%;
+ -webkit-text-size-adjust: 100%;
+ }
+
+ body {
+ font-family: var(--font-arabic);
+ background-color: var(--bg);
+ color: var(--text);
+ line-height: 1.75;
+ transition: background-color var(--t-mid), color var(--t-mid);
+ overflow-x: hidden;
+ }
+
+ /* Grain overlay for texture */
+ body::before {
+ content: '';
+ position: fixed;
+ inset: 0;
+ z-index: 0;
+ pointer-events: none;
+ opacity: .025;
+ background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+ background-size: 180px;
+ }
+
+ [data-theme="light"] body::before { opacity: .018; }
+
+ ::selection {
+ background: var(--c-green-glow);
+ color: var(--primary);
+ }
+
+ /* Skip link */
+ .skip-link {
+ position: absolute;
+ top: -999px;
+ left: 50%;
+ transform: translateX(-50%);
+ background: var(--primary);
+ color: #000;
+ padding: 8px 20px;
+ border-radius: 0 0 var(--r-md) var(--r-md);
+ font-weight: 700;
+ font-size: .9rem;
+ z-index: 9999;
+ transition: top var(--t-fast);
+ }
+
+ .skip-link:focus { top: 0; }
+
+ /* ══════════════════════════════════════════
+ SIDEBAR
+ ══════════════════════════════════════════ */
+ .sidebar {
+ position: fixed;
+ top: 0;
+ right: 0;
+ width: var(--sidebar-w);
+ height: 100dvh;
+ background: var(--bg-2);
+ border-left: 1px solid var(--border);
+ display: flex;
+ flex-direction: column;
+ z-index: 200;
+ transition: transform var(--t-mid), box-shadow var(--t-mid);
+ overflow: hidden;
+ }
+
+ /* Brand */
+ .sidebar__brand {
+ padding: 24px 18px 18px;
+ border-bottom: 1px solid var(--border);
+ flex-shrink: 0;
+ }
+
+ .brand__mark {
+ display: flex;
+ align-items: center;
+ gap: 11px;
+ text-decoration: none;
+ }
+
+ .brand__logo {
+ width: 40px;
+ height: 40px;
+ border-radius: var(--r-md);
+ background: linear-gradient(135deg, var(--c-green-dim) 0%, var(--c-green) 100%);
+ display: grid;
+ place-items: center;
+ flex-shrink: 0;
+ font-size: 1.3rem;
+ position: relative;
+ box-shadow: 0 0 0 1px var(--c-green-rim), 0 8px 24px var(--c-green-glow);
+ }
+
+ [data-theme="light"] .brand__logo {
+ background: linear-gradient(135deg, #16a34a, #22c55e);
+ }
+
+ .brand__text-name {
+ font-family: var(--font-display);
+ font-size: 1.1rem;
+ font-weight: 700;
+ color: var(--text-hi);
+ line-height: 1.2;
+ letter-spacing: -.2px;
+ }
+
+ .brand__text-sub {
+ font-size: .72rem;
+ color: var(--text-mute);
+ font-weight: 400;
+ }
+
+ /* Progress bar */
+ .read-progress {
+ height: 2px;
+ background: var(--border);
+ position: relative;
+ overflow: hidden;
+ flex-shrink: 0;
+ }
+
+ .read-progress__bar {
+ position: absolute;
+ top: 0; left: 0;
+ height: 100%;
+ width: 0%;
+ background: linear-gradient(to left, var(--primary), var(--c-sky));
+ transition: width .1s linear;
+ }
+
+ /* Nav */
+ .sidebar__nav {
+ flex: 1;
+ overflow-y: auto;
+ padding: 10px 10px;
+ scrollbar-width: thin;
+ scrollbar-color: var(--border) transparent;
+ }
+
+ .sidebar__nav::-webkit-scrollbar { width: 3px; }
+ .sidebar__nav::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+ .nav__group-label {
+ font-size: .65rem;
+ font-weight: 600;
+ letter-spacing: .1em;
+ text-transform: uppercase;
+ color: var(--text-mute);
+ padding: 14px 8px 5px;
+ -webkit-user-select: none;
+ user-select: none;
+ }
+
+ .nav__link {
+ display: flex;
+ align-items: center;
+ gap: 9px;
+ padding: 7px 9px;
+ border-radius: var(--r-sm);
+ text-decoration: none;
+ color: var(--text-lo);
+ font-size: .875rem;
+ font-weight: 500;
+ transition: background var(--t-fast), color var(--t-fast);
+ position: relative;
+ direction: rtl;
+ line-height: 1.3;
+ }
+
+ .nav__link:hover {
+ background: var(--bg-3);
+ color: var(--text);
+ }
+
+ .nav__link.is-active {
+ background: var(--c-green-glow);
+ color: var(--primary);
+ font-weight: 600;
+ }
+
+ .nav__link.is-active::before {
+ content: '';
+ position: absolute;
+ right: 0; top: 20%; bottom: 20%;
+ width: 3px;
+ background: var(--primary);
+ border-radius: 2px 0 0 2px;
+ }
+
+ .nav__icon {
+ width: 22px;
+ height: 22px;
+ border-radius: 5px;
+ background: var(--bg-4);
+ display: grid;
+ place-items: center;
+ font-size: .78rem;
+ flex-shrink: 0;
+ transition: background var(--t-fast);
+ }
+
+ .nav__link.is-active .nav__icon,
+ .nav__link:hover .nav__icon {
+ background: var(--c-green-glow);
+ }
+
+ .nav__num {
+ margin-right: auto;
+ font-family: var(--font-mono);
+ font-size: .65rem;
+ color: var(--text-mute);
+ font-weight: 400;
+ opacity: .7;
+ direction: ltr;
+ }
+
+ /* Sidebar footer */
+ .sidebar__footer {
+ padding: 12px;
+ border-top: 1px solid var(--border);
+ flex-shrink: 0;
+ display: flex;
+ flex-direction: column;
+ gap: 6px;
+ }
+
+ .theme-toggle {
+ width: 100%;
+ padding: 9px 14px;
+ background: var(--bg-3);
+ border: 1px solid var(--border);
+ border-radius: var(--r-sm);
+ color: var(--text-lo);
+ font-family: var(--font-arabic);
+ font-size: .82rem;
+ font-weight: 600;
+ cursor: pointer;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ gap: 8px;
+ transition: all var(--t-fast);
+ }
+
+ .theme-toggle:hover {
+ border-color: var(--primary);
+ color: var(--primary);
+ background: var(--c-green-glow);
+ }
+
+ .theme-toggle:focus-visible {
+ outline: 2px solid var(--primary);
+ outline-offset: 2px;
+ }
+
+ /* ══════════════════════════════════════════
+ MOBILE TOGGLE
+ ══════════════════════════════════════════ */
+ .mobile-toggle {
+ display: none;
+ position: fixed;
+ bottom: 24px;
+ left: 20px;
+ z-index: 250;
+ width: 52px;
+ height: 52px;
+ border-radius: 50%;
+ background: var(--primary);
+ color: #000;
+ border: none;
+ font-size: 1.25rem;
+ cursor: pointer;
+ box-shadow: 0 4px 24px var(--c-green-glow), 0 0 0 1px var(--c-green-rim);
+ transition: transform var(--t-fast), box-shadow var(--t-fast);
+ align-items: center;
+ justify-content: center;
+ }
+
+ .mobile-toggle:hover { transform: scale(1.05); }
+ .mobile-toggle:active { transform: scale(0.97); }
+
+ .overlay {
+ display: none;
+ position: fixed;
+ inset: 0;
+ background: rgba(0,0,0,.7);
+ z-index: 190;
+ backdrop-filter: blur(4px);
+ -webkit-backdrop-filter: blur(4px);
+ }
+
+ /* ══════════════════════════════════════════
+ MAIN LAYOUT
+ ══════════════════════════════════════════ */
+ .main {
+ margin-right: var(--sidebar-w);
+ padding: 0 clamp(18px, 5vw, 64px) 100px;
+ position: relative;
+ z-index: 1;
+ }
+
+ /* ══════════════════════════════════════════
+ HERO
+ ══════════════════════════════════════════ */
+ .hero {
+ padding: 72px 0 60px;
+ position: relative;
+ }
+
+ /* Decorative grid lines */
+ .hero::before {
+ content: '';
+ position: absolute;
+ inset: 0;
+ background-image:
+ linear-gradient(to left, var(--border) 1px, transparent 1px),
+ linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+ background-size: 48px 48px;
+ opacity: .35;
+ mask-image: radial-gradient(ellipse 70% 80% at 50% 50%, black, transparent);
+ pointer-events: none;
+ }
+
+ [data-theme="light"] .hero::before { opacity: .2; }
+
+ .hero__badge {
+ display: inline-flex;
+ align-items: center;
+ gap: 8px;
+ background: var(--c-green-glow);
+ border: 1px solid var(--c-green-rim);
+ color: var(--primary);
+ padding: 5px 14px 5px 10px;
+ border-radius: 100px;
+ font-size: .78rem;
+ font-weight: 600;
+ margin-bottom: 24px;
+ position: relative;
+ z-index: 1;
+ }
+
+ .hero__badge-dot {
+ width: 7px;
+ height: 7px;
+ background: var(--primary);
+ border-radius: 50%;
+ box-shadow: 0 0 0 3px var(--c-green-glow);
+ animation: pulse-dot 2.4s ease-in-out infinite;
+ }
+
+ @keyframes pulse-dot {
+ 0%, 100% { box-shadow: 0 0 0 3px var(--c-green-glow); }
+ 50% { box-shadow: 0 0 0 6px transparent; }
+ }
+
+ .hero__h1 {
+ font-family: var(--font-display);
+ font-size: clamp(2rem, 5vw, 3.25rem);
+ font-weight: 800;
+ line-height: 1.15;
+ color: var(--text-hi);
+ letter-spacing: -.5px;
+ margin-bottom: 18px;
+ position: relative;
+ z-index: 1;
+ }
+
+ .hero__h1 mark {
+ background: none;
+ color: var(--primary);
+ position: relative;
+ }
+
+ .hero__h1 mark::after {
+ content: '';
+ position: absolute;
+ bottom: 0;
+ right: 0; left: 0;
+ height: 3px;
+ background: linear-gradient(to left, var(--primary), transparent);
+ border-radius: 2px;
+ opacity: .6;
+ }
+
+ .hero__desc {
+ font-size: 1.05rem;
+ color: var(--text-lo);
+ line-height: 1.8;
+ max-width: 600px;
+ position: relative;
+ z-index: 1;
+ }
+
+ .hero__meta {
+ display: flex;
+ gap: 0;
+ margin-top: 36px;
+ border: 1px solid var(--border);
+ border-radius: var(--r-lg);
+ overflow: hidden;
+ width: fit-content;
+ position: relative;
+ z-index: 1;
+ }
+
+ .hero__meta-item {
+ padding: 14px 24px;
+ display: flex;
+ flex-direction: column;
+ gap: 2px;
+ border-left: 1px solid var(--border);
+ }
+
+ .hero__meta-item:last-child { border-left: none; }
+
+ .hero__meta-val {
+ font-family: var(--font-mono);
+ font-size: 1.1rem;
+ font-weight: 700;
+ color: var(--primary);
+ }
+
+ .hero__meta-lbl {
+ font-size: .72rem;
+ color: var(--text-mute);
+ white-space: nowrap;
+ }
+
+ /* ══════════════════════════════════════════
+ SECTION BASE
+ ══════════════════════════════════════════ */
+ .section {
+ padding: 60px 0;
+ border-bottom: 1px solid var(--border);
+ opacity: 0;
+ transform: translateY(28px);
+ transition: opacity var(--t-slow), transform var(--t-slow);
+ }
+
+ .section.is-visible {
+ opacity: 1;
+ transform: none;
+ }
+
+ /* Section header */
+ .section__header {
+ display: flex;
+ align-items: flex-start;
+ gap: 16px;
+ margin-bottom: 32px;
+ }
+
+ .section__num {
+ flex-shrink: 0;
+ margin-top: 4px;
+ font-family: var(--font-mono);
+ font-size: .7rem;
+ font-weight: 700;
+ color: var(--primary);
+ background: var(--c-green-glow);
+ border: 1px solid var(--c-green-rim);
+ border-radius: var(--r-sm);
+ padding: 3px 8px;
+ direction: ltr;
+ letter-spacing: .04em;
+ }
+
+ .section__titles { flex: 1; }
+
+ .section__h2 {
+ font-family: var(--font-display);
+ font-size: 1.65rem;
+ font-weight: 700;
+ color: var(--text-hi);
+ line-height: 1.3;
+ letter-spacing: -.3px;
+ }
+
+ .section__sub {
+ font-size: .82rem;
+ color: var(--text-mute);
+ margin-top: 4px;
+ font-family: var(--font-mono);
+ direction: ltr;
+ text-align: right;
+ }
+
+ /* Body text */
+ .section p,
+ .section li {
+ font-size: 1rem;
+ line-height: 1.9;
+ color: var(--text);
+ margin-bottom: 14px;
+ }
+
+ .section li { margin-bottom: 8px; }
+
+ .section ul,
+ .section ol {
+ padding-right: 20px;
+ padding-left: 0;
+ margin-bottom: 18px;
+ }
+
+ li::marker { color: var(--primary); font-weight: 700; }
+
+ strong {
+ color: var(--primary-hi);
+ font-weight: 700;
+ }
+
+ [data-theme="light"] strong { color: var(--c-green-hi); }
+
+ /* ══════════════════════════════════════════
+ INLINE CODE
+ ══════════════════════════════════════════ */
+ :not(pre) > code {
+ font-family: var(--font-mono);
+ font-size: .85em;
+ background: var(--bg-4);
+ border: 1px solid var(--border);
+ padding: 1px 6px;
+ border-radius: 4px;
+ color: var(--primary-hi);
+ direction: ltr;
+ display: inline-block;
+ vertical-align: middle;
+ }
+
+ [data-theme="light"] :not(pre) > code { color: var(--c-green-hi); }
+
+ /* ══════════════════════════════════════════
+ CODE BLOCKS
+ ══════════════════════════════════════════ */
+ .code-block {
+ margin: 22px 0;
+ border-radius: var(--r-md);
+ overflow: hidden;
+ border: 1px solid var(--border);
+ background: #0d1117;
+ }
+
+ .code-block__header {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ padding: 10px 16px;
+ background: #161b22;
+ border-bottom: 1px solid #21262d;
+ direction: ltr;
+ }
+
+ .code-block__dots {
+ display: flex;
+ gap: 6px;
+ }
+
+ .code-block__dot {
+ width: 11px;
+ height: 11px;
+ border-radius: 50%;
+ }
+
+ .code-block__dot--red { background: #ff5f57; }
+ .code-block__dot--amber { background: #febc2e; }
+ .code-block__dot--green { background: #28c840; }
+
+ .code-block__lang {
+ font-family: var(--font-mono);
+ font-size: .7rem;
+ color: #7d8590;
+ font-weight: 500;
+ letter-spacing: .06em;
+ text-transform: uppercase;
+ }
+
+ .code-block__copy {
+ background: transparent;
+ border: 1px solid #30363d;
+ color: #7d8590;
+ padding: 3px 10px;
+ border-radius: 4px;
+ font-size: .7rem;
+ font-family: var(--font-mono);
+ cursor: pointer;
+ transition: all var(--t-fast);
+ display: flex;
+ align-items: center;
+ gap: 5px;
+ }
+
+ .code-block__copy:hover { border-color: var(--c-green); color: var(--c-green); }
+ .code-block__copy.is-copied { border-color: var(--c-green); color: var(--c-green); background: var(--c-green-glow); }
+
+ pre[class*="language-"] {
+ margin: 0 !important;
+ padding: 18px 20px !important;
+ border-radius: 0 !important;
+ font-size: .875rem !important;
+ line-height: 1.7 !important;
+ font-family: var(--font-mono) !important;
+ background: #0d1117 !important;
+ direction: ltr !important;
+ text-align: left !important;
+ overflow-x: auto;
+ }
+
+ code[class*="language-"] {
+ direction: ltr !important;
+ text-align: left !important;
+ font-family: var(--font-mono) !important;
+ }
+
+ /* File label comment */
+ .code-file-label {
+ display: inline-block;
+ font-family: var(--font-mono);
+ font-size: .7rem;
+ color: var(--text-mute);
+ border: 1px solid var(--border);
+ border-radius: var(--r-sm) var(--r-sm) 0 0;
+ padding: 3px 12px;
+ background: var(--bg-3);
+ margin-bottom: -1px;
+ position: relative;
+ z-index: 1;
+ direction: ltr;
+ }
+
+ /* ══════════════════════════════════════════
+ CALLOUT / ALERT CARDS
+ ══════════════════════════════════════════ */
+ .callout {
+ border-radius: var(--r-md);
+ padding: 16px 18px 16px 18px;
+ margin: 18px 0;
+ border: 1px solid;
+ display: flex;
+ gap: 14px;
+ }
+
+ .callout__icon-col {
+ flex-shrink: 0;
+ width: 26px;
+ margin-top: 1px;
+ display: flex;
+ align-items: flex-start;
+ justify-content: center;
+ font-size: 1rem;
+ }
+
+ .callout__body { flex: 1; }
+
+ .callout__title {
+ font-weight: 700;
+ font-size: .9rem;
+ margin-bottom: 7px;
+ }
+
+ .callout p, .callout li {
+ font-size: .9rem !important;
+ margin-bottom: 6px !important;
+ line-height: 1.7 !important;
+ }
+
+ .callout ul { margin-bottom: 4px; }
+
+ /* Variants */
+ .callout--info { background: var(--c-sky-dim); border-color: rgba(56,189,248,.25); }
+ .callout--info .callout__title { color: var(--c-sky); }
+
+ .callout--success{ background: var(--c-green-glow); border-color: var(--c-green-rim); }
+ .callout--success .callout__title { color: var(--primary); }
+
+ .callout--warning{ background: var(--c-amber-dim); border-color: rgba(245,158,11,.25); }
+ .callout--warning .callout__title { color: var(--c-amber); }
+
+ .callout--danger { background: var(--c-rose-dim); border-color: rgba(248,113,113,.25); }
+ .callout--danger .callout__title { color: var(--c-rose); }
+
+ .callout--tip { background: var(--c-violet-dim); border-color: rgba(167,139,250,.25); }
+ .callout--tip .callout__title { color: var(--c-violet); }
+
+ /* ══════════════════════════════════════════
+ BADGE / ANNOTATION PILLS
+ ══════════════════════════════════════════ */
+ .badge {
+ display: inline-flex;
+ align-items: center;
+ font-family: var(--font-mono);
+ font-size: .8rem;
+ font-weight: 700;
+ padding: 2px 8px;
+ border-radius: 4px;
+ direction: ltr;
+ vertical-align: middle;
+ background: var(--c-green-glow);
+ color: var(--primary);
+ border: 1px solid var(--c-green-rim);
+ }
+
+ .badge--sky { background: var(--c-sky-dim); color: var(--c-sky); border-color: rgba(56,189,248,.25); }
+ .badge--amber { background: var(--c-amber-dim); color: var(--c-amber); border-color: rgba(245,158,11,.25); }
+ .badge--violet { background: var(--c-violet-dim); color: var(--c-violet); border-color: rgba(167,139,250,.25); }
+
+ /* Annotation group (flow of badges) */
+ .annotations {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 8px;
+ margin: 16px 0;
+ direction: rtl;
+ }
+
+ /* ══════════════════════════════════════════
+ TABLE
+ ══════════════════════════════════════════ */
+ .table-wrap {
+ overflow-x: auto;
+ margin: 20px 0;
+ border-radius: var(--r-md);
+ border: 1px solid var(--border);
+ }
+
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ font-size: .88rem;
+ }
+
+ thead tr { background: var(--bg-3); }
+
+ thead th {
+ padding: 11px 16px;
+ font-weight: 700;
+ color: var(--text-hi);
+ font-size: .75rem;
+ text-transform: uppercase;
+ letter-spacing: .05em;
+ border-bottom: 2px solid var(--border);
+ text-align: right;
+ font-family: var(--font-mono);
+ white-space: nowrap;
+ }
+
+ tbody tr { transition: background var(--t-fast); }
+ tbody tr:hover { background: var(--bg-3); }
+
+ tbody td {
+ padding: 10px 16px;
+ border-bottom: 1px solid var(--border);
+ color: var(--text);
+ text-align: right;
+ vertical-align: middle;
+ line-height: 1.5;
+ }
+
+ tbody tr:last-child td { border-bottom: none; }
+
+ /* ══════════════════════════════════════════
+ CARDS GRID
+ ══════════════════════════════════════════ */
+ .card-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+ gap: 12px;
+ margin: 20px 0;
+ }
+
+ .card {
+ background: var(--bg-2);
+ border: 1px solid var(--border);
+ border-radius: var(--r-md);
+ padding: 18px;
+ transition: border-color var(--t-fast), transform var(--t-fast), box-shadow var(--t-fast);
+ position: relative;
+ overflow: hidden;
+ }
+
+ .card::before {
+ content: '';
+ position: absolute;
+ top: 0; right: 0; left: 0;
+ height: 2px;
+ background: linear-gradient(to left, var(--primary), transparent);
+ opacity: 0;
+ transition: opacity var(--t-fast);
+ }
+
+ .card:hover {
+ border-color: var(--c-green-rim);
+ transform: translateY(-2px);
+ box-shadow: 0 8px 24px rgba(0,0,0,.2);
+ }
+
+ .card:hover::before { opacity: 1; }
+
+ .card__icon {
+ font-size: 1.4rem;
+ margin-bottom: 10px;
+ line-height: 1;
+ }
+
+ .card__title {
+ font-weight: 700;
+ font-size: .95rem;
+ color: var(--text-hi);
+ margin-bottom: 6px;
+ font-family: var(--font-display);
+ }
+
+ .card__body {
+ font-size: .83rem;
+ color: var(--text-lo);
+ line-height: 1.65;
+ margin: 0;
+ }
+
+ /* ══════════════════════════════════════════
+ STEP TIMELINE
+ ══════════════════════════════════════════ */
+ .steps {
+ position: relative;
+ margin: 22px 0;
+ }
+
+ .steps::before {
+ content: '';
+ position: absolute;
+ right: 17px;
+ top: 18px;
+ bottom: 18px;
+ width: 1px;
+ background: linear-gradient(to bottom, var(--primary), var(--border));
+ }
+
+ .step {
+ display: flex;
+ gap: 16px;
+ align-items: flex-start;
+ direction: rtl;
+ padding: 12px 0;
+ }
+
+ .step__node {
+ width: 34px;
+ height: 34px;
+ border-radius: 50%;
+ border: 1px solid var(--border);
+ background: var(--bg-2);
+ display: grid;
+ place-items: center;
+ font-family: var(--font-mono);
+ font-size: .72rem;
+ font-weight: 700;
+ color: var(--text-mute);
+ flex-shrink: 0;
+ position: relative;
+ z-index: 1;
+ transition: all var(--t-fast);
+ }
+
+ .step:hover .step__node {
+ border-color: var(--primary);
+ color: var(--primary);
+ background: var(--c-green-glow);
+ box-shadow: 0 0 0 4px var(--c-green-glow);
+ }
+
+ .step__content { padding-top: 5px; flex: 1; }
+
+ .step__cmd {
+ font-family: var(--font-mono);
+ font-size: .9rem;
+ font-weight: 700;
+ color: var(--primary);
+ margin-bottom: 3px;
+ }
+
+ .step__desc {
+ font-size: .85rem;
+ color: var(--text-lo);
+ margin: 0;
+ }
+
+ /* ══════════════════════════════════════════
+ COMPARISON 2-COL
+ ══════════════════════════════════════════ */
+ .compare-grid {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 12px;
+ margin: 20px 0;
+ }
+
+ /* ══════════════════════════════════════════
+ DEFINITION LIST (term cards)
+ ══════════════════════════════════════════ */
+ .def-list { margin: 18px 0; }
+
+ .def-item {
+ border: 1px solid var(--border);
+ border-radius: var(--r-md);
+ padding: 16px 18px;
+ margin-bottom: 10px;
+ background: var(--bg-2);
+ transition: border-color var(--t-fast);
+ }
+
+ .def-item:hover { border-color: var(--c-green-rim); }
+
+ .def-item dt {
+ font-weight: 700;
+ color: var(--text-hi);
+ margin-bottom: 5px;
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ font-size: .95rem;
+ }
+
+ .def-item dd {
+ font-size: .9rem;
+ color: var(--text-lo);
+ line-height: 1.7;
+ margin: 0;
+ }
+
+ /* ══════════════════════════════════════════
+ PAGE FOOTER
+ ══════════════════════════════════════════ */
+ .page-footer {
+ border-top: 1px solid var(--border);
+ margin-top: 60px;
+ padding: 48px 0;
+ text-align: center;
+ }
+
+ .page-footer__emoji {
+ font-size: 2rem;
+ margin-bottom: 12px;
+ display: block;
+ }
+
+ .page-footer p {
+ color: var(--text-mute);
+ font-size: .9rem;
+ line-height: 1.8;
+ }
+
+ .page-footer strong { color: var(--primary); }
+
+ /* ══════════════════════════════════════════
+ RESPONSIVE
+ ══════════════════════════════════════════ */
+ @media (max-width: 900px) {
+ .sidebar {
+ transform: translateX(101%);
+ box-shadow: none;
+ }
+
+ .sidebar.is-open {
+ transform: translateX(0);
+ box-shadow: -16px 0 48px rgba(0,0,0,.5);
+ }
+
+ .overlay.is-visible { display: block; }
+
+ .main {
+ margin-right: 0;
+ padding: 0 16px 100px;
+ }
+
+ .mobile-toggle { display: flex; }
+
+ .hero { padding: 48px 0 40px; }
+
+ .hero__meta { width: 100%; flex-wrap: wrap; }
+ .hero__meta-item { flex: 1; min-width: 100px; border-left: 1px solid var(--border); }
+ .hero__meta-item:last-child { border-left: none; }
+
+ .compare-grid { grid-template-columns: 1fr; }
+
+ .section { padding: 44px 0; }
+ }
+
+ @media (max-width: 500px) {
+ .hero__h1 { font-size: 1.7rem; }
+ .card-grid { grid-template-columns: 1fr; }
+ }
+
+ /* ══════════════════════════════════════════
+ UTILITY
+ ══════════════════════════════════════════ */
+ .mt-4 { margin-top: 16px; }
+ .mt-6 { margin-top: 24px; }
+ .gap-y { display: flex; flex-direction: column; gap: 12px; }
+
+ /* Loading shimmer on hero */
+ @keyframes shimmer {
+ from { opacity: .5; }
+ to { opacity: 1; }
+ }
+
+ .hero__badge { animation: shimmer 2.5s ease-in-out infinite alternate; }
+</style>
+
+<style>
+/* The icon slots that used to hold a pictographic character are hidden when
+   they are empty, so the layout does not show an empty box. */
+.nav__icon:empty,
+.card__icon:empty,
+.callout__icon-col:empty,
+.page-footer__emoji:empty { display: none; }
+</style>
 </head>
 
 <body>
-  <!-- Skip navigation -->
-  <a href="#main-content" class="skip-link">انتقل للمحتوى</a>
+<!-- Skip navigation -->
+<a href="#main-content" class="skip-link">انتقل للمحتوى</a>
 
-  <!-- Overlay (mobile) -->
-  <div class="overlay" id="overlay" role="presentation" aria-hidden="true"></div>
+<!-- Overlay (mobile) -->
+<div class="overlay" id="overlay" role="presentation" aria-hidden="true"></div>
 
-  <!-- Mobile FAB -->
-  <button
-    class="mobile-toggle"
-    id="mobileToggle"
-    aria-label="فتح القائمة الجانبية"
-    aria-expanded="false"
-    aria-controls="sidebar"
-  >☰</button>
+<!-- Mobile FAB -->
+<button
+ class="mobile-toggle"
+ id="mobileToggle"
+ aria-label="فتح القائمة الجانبية"
+ aria-expanded="false"
+ aria-controls="sidebar"
+ ></button>
 
-  <!-- ════════════════ SIDEBAR ════════════════ -->
-  <aside class="sidebar" id="sidebar" aria-label="التنقل الرئيسي">
+<!-- ════════════════ SIDEBAR ════════════════ -->
+<aside class="sidebar" id="sidebar" aria-label="التنقل الرئيسي">
 
-    <div class="sidebar__brand">
-      <a href="#" class="brand__mark" aria-label="Spring Master — الصفحة الرئيسية">
-        <div class="brand__logo" aria-hidden="true">☕</div>
-        <div>
-          <div class="brand__text-name">Spring Master</div>
-          <div class="brand__text-sub">الدليل الشامل للمُطوّر</div>
-        </div>
-      </a>
-    </div>
+<div class="sidebar__brand">
+<a href="#" class="brand__mark" aria-label="Spring Master — الصفحة الرئيسية">
+<div class="brand__logo" aria-hidden="true"></div>
+<div>
+<div class="brand__text-name">Spring Master</div>
+<div class="brand__text-sub">الدليل الشامل للمُطوّر</div>
+</div>
+</a>
+</div>
 
-    <div class="read-progress" role="progressbar" aria-label="تقدم القراءة" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
-      <div class="read-progress__bar" id="progressBar"></div>
-    </div>
+<div class="read-progress" role="progressbar" aria-label="تقدم القراءة" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+<div class="read-progress__bar" id="progressBar"></div>
+</div>
 
-    <nav class="sidebar__nav" aria-label="أقسام الدليل">
-      <div class="nav__group-label">أساسيات</div>
-      <a href="#intro"   class="nav__link is-active"><span class="nav__icon" aria-hidden="true">🚀</span>Spring وIoC<span class="nav__num">01</span></a>
-      <a href="#modules" class="nav__link"><span class="nav__icon" aria-hidden="true">📦</span>Spring Modules<span class="nav__num">02</span></a>
-      <a href="#boot"    class="nav__link"><span class="nav__icon" aria-hidden="true">⚡</span>Spring Boot<span class="nav__num">03</span></a>
-      <a href="#maven"   class="nav__link"><span class="nav__icon" aria-hidden="true">🔧</span>Maven<span class="nav__num">04</span></a>
+<nav class="sidebar__nav" aria-label="أقسام الدليل">
+<div class="nav__group-label">أساسيات</div>
+<a href="#intro" class="nav__link is-active"><span class="nav__icon" aria-hidden="true"></span>Spring وIoC<span class="nav__num">01</span></a>
+<a href="#modules" class="nav__link"><span class="nav__icon" aria-hidden="true"></span>Spring Modules<span class="nav__num">02</span></a>
+<a href="#boot" class="nav__link"><span class="nav__icon" aria-hidden="true"></span>Spring Boot<span class="nav__num">03</span></a>
+<a href="#maven" class="nav__link"><span class="nav__icon" aria-hidden="true"></span>Maven<span class="nav__num">04</span></a>
 
-      <div class="nav__group-label">إعداد وتشغيل</div>
-      <a href="#config"  class="nav__link"><span class="nav__icon" aria-hidden="true">⚙️</span>الإعدادات<span class="nav__num">05</span></a>
-      <a href="#beans"   class="nav__link"><span class="nav__icon" aria-hidden="true">🌱</span>الـ Beans<span class="nav__num">06</span></a>
+<div class="nav__group-label">إعداد وتشغيل</div>
+<a href="#config" class="nav__link"><span class="nav__icon" aria-hidden="true"></span>الإعدادات<span class="nav__num">05</span></a>
+<a href="#beans" class="nav__link"><span class="nav__icon" aria-hidden="true"></span>الـ Beans<span class="nav__num">06</span></a>
 
-      <div class="nav__group-label">ويب وبيانات</div>
-      <a href="#mvc"     class="nav__link"><span class="nav__icon" aria-hidden="true">🌐</span>REST APIs<span class="nav__num">07</span></a>
-      <a href="#data"    class="nav__link"><span class="nav__icon" aria-hidden="true">🗄️</span>Spring Data JPA<span class="nav__num">08</span></a>
+<div class="nav__group-label">ويب وبيانات</div>
+<a href="#mvc" class="nav__link"><span class="nav__icon" aria-hidden="true"></span>REST APIs<span class="nav__num">07</span></a>
+<a href="#data" class="nav__link"><span class="nav__icon" aria-hidden="true"></span>Spring Data JPA<span class="nav__num">08</span></a>
 
-      <div class="nav__group-label">إنتاج</div>
-      <a href="#security" class="nav__link"><span class="nav__icon" aria-hidden="true">🛡️</span>Spring Security<span class="nav__num">09</span></a>
-      <a href="#testing"  class="nav__link"><span class="nav__icon" aria-hidden="true">🧪</span>Testing<span class="nav__num">10</span></a>
-      <a href="#advanced" class="nav__link"><span class="nav__icon" aria-hidden="true">🔬</span>مواضيع متقدمة<span class="nav__num">11</span></a>
-      <a href="#best"     class="nav__link"><span class="nav__icon" aria-hidden="true">⭐</span>Best Practices<span class="nav__num">12</span></a>
-    </nav>
+<div class="nav__group-label">إنتاج</div>
+<a href="#security" class="nav__link"><span class="nav__icon" aria-hidden="true"></span>Spring Security<span class="nav__num">09</span></a>
+<a href="#testing" class="nav__link"><span class="nav__icon" aria-hidden="true"></span>Testing<span class="nav__num">10</span></a>
+<a href="#advanced" class="nav__link"><span class="nav__icon" aria-hidden="true"></span>مواضيع متقدمة<span class="nav__num">11</span></a>
+<a href="#best" class="nav__link"><span class="nav__icon" aria-hidden="true"></span>Best Practices<span class="nav__num">12</span></a>
+</nav>
 
-    <div class="sidebar__footer">
-      <button class="theme-toggle" id="themeToggle" aria-label="تبديل وضع الإضاءة">
-        <span id="themeIcon" aria-hidden="true">☀️</span>
-        <span id="themeLabel">الوضع الفاتح</span>
-      </button>
-    </div>
-  </aside>
+<div class="sidebar__footer">
+<button class="theme-toggle" id="themeToggle" aria-label="تبديل وضع الإضاءة">
+<span id="themeIcon" aria-hidden="true"></span>
+<span id="themeLabel">الوضع الفاتح</span>
+</button>
+</div>
+</aside>
 
-  <!-- ════════════════ MAIN ════════════════ -->
-  <main class="main" id="main-content">
+<!-- ════════════════ MAIN ════════════════ -->
+<main class="main" id="main-content">
 
-    <!-- HERO -->
-    <header class="hero">
-      <div class="hero__badge" role="note">
-        <span class="hero__badge-dot" aria-hidden="true"></span>
-        دليل مُفصّل بالعامية المصرية
-      </div>
-      <h1 class="hero__h1">المرجع الكامل لـ <mark>Spring</mark> و Spring Boot</h1>
-      <p class="hero__desc">
-        شرح معمارية Spring من الصفر لحد الاحتراف — بالعامية المصرية، بأمثلة كود حقيقية، وبكل الـ best practices اللي محتاجها.
-      </p>
-      <div class="hero__meta" role="list" aria-label="إحصائيات الدليل">
-        <div class="hero__meta-item" role="listitem">
-          <span class="hero__meta-val">12</span>
-          <span class="hero__meta-lbl">موضوع رئيسي</span>
-        </div>
-        <div class="hero__meta-item" role="listitem">
-          <span class="hero__meta-val">IoC</span>
-          <span class="hero__meta-lbl">المبدأ الأساسي</span>
-        </div>
-        <div class="hero__meta-item" role="listitem">
-          <span class="hero__meta-val">Java 17+</span>
-          <span class="hero__meta-lbl">إصدار مُوصى به</span>
-        </div>
-        <div class="hero__meta-item" role="listitem">
-          <span class="hero__meta-val">SB 3.x</span>
-          <span class="hero__meta-lbl">Spring Boot</span>
-        </div>
-      </div>
-    </header>
+<!-- HERO -->
+<header class="hero">
+<div class="hero__badge" role="note">
+<span class="hero__badge-dot" aria-hidden="true"></span>
+ دليل مُفصّل بالعامية المصرية
+</div>
+<h1 class="hero__h1">المرجع الكامل لـ<mark>Spring</mark> و Spring Boot</h1>
+<p class="hero__desc">
+ شرح معمارية Spring من الصفر لحد الاحتراف — بالعامية المصرية، بأمثلة كود حقيقية، وبكل الـ best practices اللي محتاجها.
+</p>
+<div class="hero__meta" role="list" aria-label="إحصائيات الدليل">
+<div class="hero__meta-item" role="listitem">
+<span class="hero__meta-val">12</span>
+<span class="hero__meta-lbl">موضوع رئيسي</span>
+</div>
+<div class="hero__meta-item" role="listitem">
+<span class="hero__meta-val">IoC</span>
+<span class="hero__meta-lbl">المبدأ الأساسي</span>
+</div>
+<div class="hero__meta-item" role="listitem">
+<span class="hero__meta-val">Java 17+</span>
+<span class="hero__meta-lbl">إصدار مُوصى به</span>
+</div>
+<div class="hero__meta-item" role="listitem">
+<span class="hero__meta-val">SB 3.x</span>
+<span class="hero__meta-lbl">Spring Boot</span>
+</div>
+</div>
+</header>
 
-    <!-- ══ 01 — IoC & DI ══ -->
-    <section id="intro" class="section" aria-labelledby="intro-title">
-      <div class="section__header">
-        <span class="section__num" aria-label="قسم واحد">01</span>
-        <div class="section__titles">
-          <h2 class="section__h2" id="intro-title">المبدأ: إيه هو Spring Framework؟</h2>
-          <p class="section__sub">IoC Container — Dependency Injection — ApplicationContext</p>
-        </div>
-      </div>
+<!-- ══ 01 — IoC & DI ══ -->
+<section id="intro" class="section" aria-labelledby="intro-title">
+<div class="section__header">
+<span class="section__num" aria-label="قسم واحد">01</span>
+<div class="section__titles">
+<h2 class="section__h2" id="intro-title">المبدأ: إيه هو Spring Framework؟</h2>
+<p class="section__sub">IoC Container — Dependency Injection — ApplicationContext</p>
+</div>
+</div>
 
-      <p>زمان، عالم الجافا كان بيعاني من <strong>Java EE</strong> والـ <strong>EJB</strong> — المبرمج كان بيغرق في Boilerplate وملفات XML معقدة. Spring جه عشان يخلينا نكتب <strong>Plain Old Java Objects (POJOs)</strong> عادية ونركز في البيزنس بس.</p>
+<p>زمان، عالم الجافا كان بيعاني من<strong>Java EE</strong> والـ<strong>EJB</strong> — المبرمج كان بيغرق في Boilerplate وملفات XML معقدة. Spring جه عشان يخلينا نكتب<strong>Plain Old Java Objects (POJOs)</strong> عادية ونركز في البيزنس بس.</p>
 
-      <dl class="def-list">
-        <div class="def-item">
-          <dt>🔄 Inversion of Control (IoC)</dt>
-          <dd>بدل ما إنت اللي تعمل <code>new</code> للكلاسات بإيدك، سبرينج هو اللي بيمسك "الريموت" ويتحكم في إنشاء الأشياء وتجهيزها في حاوية سحرية اسمها <strong>ApplicationContext</strong>. إنت بتوصف محتاج إيه، وسبرينج هو اللي بينفذ.</dd>
-        </div>
-        <div class="def-item">
-          <dt>💉 Dependency Injection (DI)</dt>
-          <dd>سبرينج بيبعتلك الـ Dependencies جاهزة بدل ما تدور عليها بنفسك. الطريقة المفضلة هي <strong>Constructor Injection</strong> لأنها بتخلي الكود Testable وواضح. ده بيحل مشكلة <em>Tight Coupling</em> — يعني الكلاسات مش بتعرف تشتغل من غير بعض.</dd>
-        </div>
-        <div class="def-item">
-          <dt>🫙 ApplicationContext</dt>
-          <dd>ده الـ Container نفسه اللي بيشيل كل الـ Beans وبيديرها. لما التطبيق بيشتغل، سبرينج بيقرأ الـ Configuration ويعمل كل الـ Objects اللي محتاجها ويحطها جواه جاهزة للاستخدام.</dd>
-        </div>
-      </dl>
+<dl class="def-list">
+<div class="def-item">
+<dt> Inversion of Control (IoC)</dt>
+<dd>بدل ما إنت اللي تعمل<code>new</code> للكلاسات بإيدك، سبرينج هو اللي بيمسك "الريموت" ويتحكم في إنشاء الأشياء وتجهيزها في حاوية سحرية اسمها<strong>ApplicationContext</strong>. إنت بتوصف محتاج إيه، وسبرينج هو اللي بينفذ.</dd>
+</div>
+<div class="def-item">
+<dt> Dependency Injection (DI)</dt>
+<dd>سبرينج بيبعتلك الـ Dependencies جاهزة بدل ما تدور عليها بنفسك. الطريقة المفضلة هي<strong>Constructor Injection</strong> لأنها بتخلي الكود Testable وواضح. ده بيحل مشكلة<em>Tight Coupling</em> — يعني الكلاسات مش بتعرف تشتغل من غير بعض.</dd>
+</div>
+<div class="def-item">
+<dt> ApplicationContext</dt>
+<dd>ده الـ Container نفسه اللي بيشيل كل الـ Beans وبيديرها. لما التطبيق بيشتغل، سبرينج بيقرأ الـ Configuration ويعمل كل الـ Objects اللي محتاجها ويحطها جواه جاهزة للاستخدام.</dd>
+</div>
+</dl>
 
-      <div class="callout callout--success">
-        <div class="callout__icon-col" aria-hidden="true">💡</div>
-        <div class="callout__body">
-          <div class="callout__title">Constructor Injection — الطريقة الصح</div>
-          <p>دايماً استخدم Constructor Injection بدل <code>@Autowired</code> على الـ field. ليه؟ لأن الـ Dependencies بتبقى <code>final</code> ومحدش يقدر يغيرها، والـ Testing بقى أسهل بكتير.</p>
-        </div>
-      </div>
+<div class="callout callout--success">
+<div class="callout__icon-col" aria-hidden="true"></div>
+<div class="callout__body">
+<div class="callout__title">Constructor Injection — الطريقة الصح</div>
+<p>دايماً استخدم Constructor Injection بدل<code>@Autowired</code> على الـ field. ليه؟ لأن الـ Dependencies بتبقى<code>final</code> ومحدش يقدر يغيرها، والـ Testing بقى أسهل بكتير.</p>
+</div>
+</div>
 
-      <div class="code-block" role="region" aria-label="مثال كود: Constructor Injection">
-        <div class="code-block__header">
-          <div class="code-block__dots" aria-hidden="true">
-            <span class="code-block__dot code-block__dot--red"></span>
-            <span class="code-block__dot code-block__dot--amber"></span>
-            <span class="code-block__dot code-block__dot--green"></span>
-          </div>
-          <span class="code-block__lang">Java — Constructor Injection</span>
-          <button class="code-block__copy" aria-label="نسخ الكود">📋 نسخ</button>
-        </div>
-        <pre><code class="language-java">// ❌ الطريقة الغلط — Field Injection
+<div class="code-block" role="region" aria-label="مثال كود: Constructor Injection">
+<div class="code-block__header">
+<div class="code-block__dots" aria-hidden="true">
+<span class="code-block__dot code-block__dot--red"></span>
+<span class="code-block__dot code-block__dot--amber"></span>
+<span class="code-block__dot code-block__dot--green"></span>
+</div>
+<span class="code-block__lang">Java — Constructor Injection</span>
+<button class="code-block__copy" aria-label="نسخ الكود"> نسخ</button>
+</div>
+<pre><code class="language-java">// الطريقة الغلط — Field Injection
 @Service
 public class OrderService {
-    @Autowired  // مش كويس: صعب تعمل Unit Test
-    private PaymentService paymentService;
+ @Autowired // مش كويس: صعب تعمل Unit Test
+ private PaymentService paymentService;
 }
 
-// ✅ الطريقة الصح — Constructor Injection
+// الطريقة الصح — Constructor Injection
 @Service
 public class OrderService {
 
-    private final PaymentService paymentService; // final = immutable ✓
+ private final PaymentService paymentService; // final = immutable 
 
-    // سبرينج هيحقن PaymentService أوتوماتيك من الـ Context
-    public OrderService(PaymentService paymentService) {
-        this.paymentService = paymentService;
-    }
+ // سبرينج هيحقن PaymentService أوتوماتيك من الـ Context
+ public OrderService(PaymentService paymentService) {
+ this.paymentService = paymentService;
+ }
 
-    public Order placeOrder(OrderRequest request) {
-        boolean paid = paymentService.charge(request.getAmount());
-        if (!paid) throw new PaymentFailedException("فشلت عملية الدفع");
-        return new Order(request, OrderStatus.CONFIRMED);
-    }
+ public Order placeOrder(OrderRequest request) {
+ boolean paid = paymentService.charge(request.getAmount());
+ if (!paid) throw new PaymentFailedException("فشلت عملية الدفع");
+ return new Order(request, OrderStatus.CONFIRMED);
+ }
 }</code></pre>
-      </div>
-    </section>
+</div>
+</section>
 
-    <!-- ══ 02 — MODULES ══ -->
-    <section id="modules" class="section" aria-labelledby="modules-title">
-      <div class="section__header">
-        <span class="section__num" aria-label="قسم اثنين">02</span>
-        <div class="section__titles">
-          <h2 class="section__h2" id="modules-title">عيلة سبرينج (Spring Modules)</h2>
-          <p class="section__sub">Spring Framework Ecosystem — Modular Architecture</p>
-        </div>
-      </div>
+<!-- ══ 02 — MODULES ══ -->
+<section id="modules" class="section" aria-labelledby="modules-title">
+<div class="section__header">
+<span class="section__num" aria-label="قسم اثنين">02</span>
+<div class="section__titles">
+<h2 class="section__h2" id="modules-title">عيلة سبرينج (Spring Modules)</h2>
+<p class="section__sub">Spring Framework Ecosystem — Modular Architecture</p>
+</div>
+</div>
 
-      <p>سبرينج مش مجرد أداة — دي <strong>منظومة متكاملة</strong>. كل موديول مستقل وشغال لوحده، وممكن تجمع بينهم حسب احتياجك.</p>
+<p>سبرينج مش مجرد أداة — دي<strong>منظومة متكاملة</strong>. كل موديول مستقل وشغال لوحده، وممكن تجمع بينهم حسب احتياجك.</p>
 
-      <div class="card-grid" role="list">
-        <article class="card" role="listitem">
-          <div class="card__icon" aria-hidden="true">🏗️</div>
-          <h3 class="card__title">Spring Core</h3>
-          <p class="card__body">الأساس — شايل الـ IoC Container والـ Beans. بدونه مافيش سبرينج.</p>
-        </article>
-        <article class="card" role="listitem">
-          <div class="card__icon" aria-hidden="true">🔀</div>
-          <h3 class="card__title">Spring AOP</h3>
-          <p class="card__body">بيفصل الـ Cross-cutting Concerns زي Logging والـ Security عن الكود الأساسي بدون ما تلوث الكلاسات.</p>
-        </article>
-        <article class="card" role="listitem">
-          <div class="card__icon" aria-hidden="true">🗄️</div>
-          <h3 class="card__title">Spring Data</h3>
-          <p class="card__body">ساحر الداتابيز — JPA أو MongoDB أو Redis بنفس الطريقة السهلة من غير كتابة SQL يدوي.</p>
-        </article>
-        <article class="card" role="listitem">
-          <div class="card__icon" aria-hidden="true">🌐</div>
-          <h3 class="card__title">Spring Web MVC</h3>
-          <p class="card__body">بيبني الـ REST APIs باستخدام <code>@RestController</code> وسلسلة الـ DispatcherServlet.</p>
-        </article>
-        <article class="card" role="listitem">
-          <div class="card__icon" aria-hidden="true">🛡️</div>
-          <h3 class="card__title">Spring Security</h3>
-          <p class="card__body">حرس الحدود — مسؤول عن الـ Authentication والـ Authorization وسلسلة الـ Security Filters.</p>
-        </article>
-        <article class="card" role="listitem">
-          <div class="card__icon" aria-hidden="true">☁️</div>
-          <h3 class="card__title">Spring Cloud</h3>
-          <p class="card__body">لو مشروعك كبير ومحتاج Microservices تتكلم مع بعض — Service Discovery وLoad Balancing.</p>
-        </article>
-      </div>
-    </section>
+<div class="card-grid" role="list">
+<article class="card" role="listitem">
+<div class="card__icon" aria-hidden="true"></div>
+<h3 class="card__title">Spring Core</h3>
+<p class="card__body">الأساس — شايل الـ IoC Container والـ Beans. بدونه مافيش سبرينج.</p>
+</article>
+<article class="card" role="listitem">
+<div class="card__icon" aria-hidden="true"></div>
+<h3 class="card__title">Spring AOP</h3>
+<p class="card__body">بيفصل الـ Cross-cutting Concerns زي Logging والـ Security عن الكود الأساسي بدون ما تلوث الكلاسات.</p>
+</article>
+<article class="card" role="listitem">
+<div class="card__icon" aria-hidden="true"></div>
+<h3 class="card__title">Spring Data</h3>
+<p class="card__body">ساحر الداتابيز — JPA أو MongoDB أو Redis بنفس الطريقة السهلة من غير كتابة SQL يدوي.</p>
+</article>
+<article class="card" role="listitem">
+<div class="card__icon" aria-hidden="true"></div>
+<h3 class="card__title">Spring Web MVC</h3>
+<p class="card__body">بيبني الـ REST APIs باستخدام<code>@RestController</code> وسلسلة الـ DispatcherServlet.</p>
+</article>
+<article class="card" role="listitem">
+<div class="card__icon" aria-hidden="true"></div>
+<h3 class="card__title">Spring Security</h3>
+<p class="card__body">حرس الحدود — مسؤول عن الـ Authentication والـ Authorization وسلسلة الـ Security Filters.</p>
+</article>
+<article class="card" role="listitem">
+<div class="card__icon" aria-hidden="true"></div>
+<h3 class="card__title">Spring Cloud</h3>
+<p class="card__body">لو مشروعك كبير ومحتاج Microservices تتكلم مع بعض — Service Discovery وLoad Balancing.</p>
+</article>
+</div>
+</section>
 
-    <!-- ══ 03 — SPRING BOOT ══ -->
-    <section id="boot" class="section" aria-labelledby="boot-title">
-      <div class="section__header">
-        <span class="section__num" aria-label="قسم ثلاثة">03</span>
-        <div class="section__titles">
-          <h2 class="section__h2" id="boot-title">عبقرية Spring Boot</h2>
-          <p class="section__sub">Auto-Configuration — Embedded Server — Starters</p>
-        </div>
-      </div>
+<!-- ══ 03 — SPRING BOOT ══ -->
+<section id="boot" class="section" aria-labelledby="boot-title">
+<div class="section__header">
+<span class="section__num" aria-label="قسم ثلاثة">03</span>
+<div class="section__titles">
+<h2 class="section__h2" id="boot-title">عبقرية Spring Boot</h2>
+<p class="section__sub">Auto-Configuration — Embedded Server — Starters</p>
+</div>
+</div>
 
-      <p>سبرينج بوت هو اللي خلى التطوير بالجافا ممتع وسريع. هو <strong>Opinionated Framework</strong> — يعني مجهزلك أحسن الإعدادات مسبقاً، بس لو عايز تغير أي حاجة، إنت الأولوية.</p>
+<p>سبرينج بوت هو اللي خلى التطوير بالجافا ممتع وسريع. هو<strong>Opinionated Framework</strong> — يعني مجهزلك أحسن الإعدادات مسبقاً، بس لو عايز تغير أي حاجة، إنت الأولوية.</p>
 
-      <div class="callout callout--tip">
-        <div class="callout__icon-col" aria-hidden="true">✨</div>
-        <div class="callout__body">
-          <div class="callout__title">@SpringBootApplication — ثلاث في واحدة</div>
-          <p>الـ annotation دي بتجمع تلات حاجات مهمة في نفس الوقت:</p>
-          <ul>
-            <li><span class="badge">@Configuration</span> — الكلاس ده مصدر لـ Bean definitions</li>
-            <li><span class="badge">@EnableAutoConfiguration</span> — فعّل الـ Auto-config بناءً على الـ classpath</li>
-            <li><span class="badge">@ComponentScan</span> — امسح الـ package ده ولقي كل الـ Beans</li>
-          </ul>
-        </div>
-      </div>
+<div class="callout callout--tip">
+<div class="callout__icon-col" aria-hidden="true"></div>
+<div class="callout__body">
+<div class="callout__title">@SpringBootApplication — ثلاث في واحدة</div>
+<p>الـ annotation دي بتجمع تلات حاجات مهمة في نفس الوقت:</p>
+<ul>
+<li><span class="badge">@Configuration</span> — الكلاس ده مصدر لـ Bean definitions</li>
+<li><span class="badge">@EnableAutoConfiguration</span> — فعّل الـ Auto-config بناءً على الـ classpath</li>
+<li><span class="badge">@ComponentScan</span> — امسح الـ package ده ولقي كل الـ Beans</li>
+</ul>
+</div>
+</div>
 
-      <div class="code-block" role="region" aria-label="مثال: Spring Boot Application">
-        <div class="code-block__header">
-          <div class="code-block__dots" aria-hidden="true">
-            <span class="code-block__dot code-block__dot--red"></span>
-            <span class="code-block__dot code-block__dot--amber"></span>
-            <span class="code-block__dot code-block__dot--green"></span>
-          </div>
-          <span class="code-block__lang">Java — Main Application Class</span>
-          <button class="code-block__copy" aria-label="نسخ الكود">📋 نسخ</button>
-        </div>
-        <pre><code class="language-java">package com.example.myapp;
+<div class="code-block" role="region" aria-label="مثال: Spring Boot Application">
+<div class="code-block__header">
+<div class="code-block__dots" aria-hidden="true">
+<span class="code-block__dot code-block__dot--red"></span>
+<span class="code-block__dot code-block__dot--amber"></span>
+<span class="code-block__dot code-block__dot--green"></span>
+</div>
+<span class="code-block__lang">Java — Main Application Class</span>
+<button class="code-block__copy" aria-label="نسخ الكود"> نسخ</button>
+</div>
+<pre><code class="language-java">package com.example.myapp;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-@SpringBootApplication  // @Configuration + @EnableAutoConfiguration + @ComponentScan
+@SpringBootApplication // @Configuration + @EnableAutoConfiguration + @ComponentScan
 public class MyApplication {
 
-    public static void main(String[] args) {
-        // بيقوم الـ ApplicationContext ويشغل الـ embedded Tomcat
-        SpringApplication.run(MyApplication.class, args);
-    }
+ public static void main(String[] args) {
+ // بيقوم الـ ApplicationContext ويشغل الـ embedded Tomcat
+ SpringApplication.run(MyApplication.class, args);
+ }
 }</code></pre>
-      </div>
+</div>
 
-      <div class="compare-grid">
-        <div class="callout callout--success" style="margin:0">
-          <div class="callout__icon-col" aria-hidden="true">⚡</div>
-          <div class="callout__body">
-            <div class="callout__title">Auto-Configuration</div>
-            <p>بيلاحظ إنك حاطط <code>mysql-connector</code> في الـ POM فيقوم يظبط الـ DataSource لوحده — من غير ما تكتب سطر إعداد واحد.</p>
-          </div>
-        </div>
-        <div class="callout callout--info" style="margin:0">
-          <div class="callout__icon-col" aria-hidden="true">📦</div>
-          <div class="callout__body">
-            <div class="callout__title">Starters</div>
-            <p>بدل ما تدور على 50 مكتبة، بتنزل <code>spring-boot-starter-web</code> واحد وهو بيسحب Tomcat وJackson وSpring MVC كلهم.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+<div class="compare-grid">
+<div class="callout callout--success" style="margin:0">
+<div class="callout__icon-col" aria-hidden="true"></div>
+<div class="callout__body">
+<div class="callout__title">Auto-Configuration</div>
+<p>بيلاحظ إنك حاطط<code>mysql-connector</code> في الـ POM فيقوم يظبط الـ DataSource لوحده — من غير ما تكتب سطر إعداد واحد.</p>
+</div>
+</div>
+<div class="callout callout--info" style="margin:0">
+<div class="callout__icon-col" aria-hidden="true"></div>
+<div class="callout__body">
+<div class="callout__title">Starters</div>
+<p>بدل ما تدور على 50 مكتبة، بتنزل<code>spring-boot-starter-web</code> واحد وهو بيسحب Tomcat وJackson وSpring MVC كلهم.</p>
+</div>
+</div>
+</div>
+</section>
 
-    <!-- ══ 04 — MAVEN ══ -->
-    <section id="maven" class="section" aria-labelledby="maven-title">
-      <div class="section__header">
-        <span class="section__num" aria-label="قسم أربعة">04</span>
-        <div class="section__titles">
-          <h2 class="section__h2" id="maven-title">المايسترو Maven</h2>
-          <p class="section__sub">Build Tool — Dependency Management — pom.xml</p>
-        </div>
-      </div>
+<!-- ══ 04 — MAVEN ══ -->
+<section id="maven" class="section" aria-labelledby="maven-title">
+<div class="section__header">
+<span class="section__num" aria-label="قسم أربعة">04</span>
+<div class="section__titles">
+<h2 class="section__h2" id="maven-title">المايسترو Maven</h2>
+<p class="section__sub">Build Tool — Dependency Management — pom.xml</p>
+</div>
+</div>
 
-      <p>المافن هو مدير المشروع اللي بيتحكم في كل الـ Dependencies والـ Build Process من خلال ملف <code>pom.xml</code>. سبرينج بوت بيستخدم <strong>Parent POM</strong> عشان يوحد نسخ المكتبات ومنحسش بـ "Dependency Hell".</p>
+<p>المافن هو مدير المشروع اللي بيتحكم في كل الـ Dependencies والـ Build Process من خلال ملف<code>pom.xml</code>. سبرينج بوت بيستخدم<strong>Parent POM</strong> عشان يوحد نسخ المكتبات ومنحسش بـ "Dependency Hell".</p>
 
-      <div class="code-block" role="region" aria-label="مثال: pom.xml">
-        <div class="code-block__header">
-          <div class="code-block__dots" aria-hidden="true">
-            <span class="code-block__dot code-block__dot--red"></span>
-            <span class="code-block__dot code-block__dot--amber"></span>
-            <span class="code-block__dot code-block__dot--green"></span>
-          </div>
-          <span class="code-block__lang">XML — pom.xml</span>
-          <button class="code-block__copy" aria-label="نسخ الكود">📋 نسخ</button>
-        </div>
-        <pre><code class="language-xml">&lt;project xmlns="http://maven.apache.org/POM/4.0.0"&gt;
-    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+<div class="code-block" role="region" aria-label="مثال: pom.xml">
+<div class="code-block__header">
+<div class="code-block__dots" aria-hidden="true">
+<span class="code-block__dot code-block__dot--red"></span>
+<span class="code-block__dot code-block__dot--amber"></span>
+<span class="code-block__dot code-block__dot--green"></span>
+</div>
+<span class="code-block__lang">XML — pom.xml</span>
+<button class="code-block__copy" aria-label="نسخ الكود"> نسخ</button>
+</div>
+<pre><code class="language-xml">&lt;project xmlns="http://maven.apache.org/POM/4.0.0"&gt;
+ &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
 
-    &lt;!-- Parent POM: بيوحد كل نسخ المكتبات --&gt;
-    &lt;parent&gt;
-        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-        &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
-        &lt;version&gt;3.3.0&lt;/version&gt;
-    &lt;/parent&gt;
+ &lt;!-- Parent POM: بيوحد كل نسخ المكتبات --&gt;
+ &lt;parent&gt;
+ &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+ &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
+ &lt;version&gt;3.3.0&lt;/version&gt;
+ &lt;/parent&gt;
 
-    &lt;groupId&gt;com.example&lt;/groupId&gt;
-    &lt;artifactId&gt;my-app&lt;/artifactId&gt;
-    &lt;version&gt;1.0.0&lt;/version&gt;
+ &lt;groupId&gt;com.example&lt;/groupId&gt;
+ &lt;artifactId&gt;my-app&lt;/artifactId&gt;
+ &lt;version&gt;1.0.0&lt;/version&gt;
 
-    &lt;properties&gt;
-        &lt;java.version&gt;17&lt;/java.version&gt;
-    &lt;/properties&gt;
+ &lt;properties&gt;
+ &lt;java.version&gt;17&lt;/java.version&gt;
+ &lt;/properties&gt;
 
-    &lt;dependencies&gt;
-        &lt;!-- بيجيب: Spring MVC + Tomcat + Jackson --&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-            &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
-        &lt;/dependency&gt;
+ &lt;dependencies&gt;
+ &lt;!-- بيجيب: Spring MVC + Tomcat + Jackson --&gt;
+ &lt;dependency&gt;
+ &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+ &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
+ &lt;/dependency&gt;
 
-        &lt;!-- JPA + Hibernate --&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-            &lt;artifactId&gt;spring-boot-starter-data-jpa&lt;/artifactId&gt;
-        &lt;/dependency&gt;
+ &lt;!-- JPA + Hibernate --&gt;
+ &lt;dependency&gt;
+ &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+ &lt;artifactId&gt;spring-boot-starter-data-jpa&lt;/artifactId&gt;
+ &lt;/dependency&gt;
 
-        &lt;!-- Testing: JUnit 5 + Mockito + AssertJ --&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-            &lt;artifactId&gt;spring-boot-starter-test&lt;/artifactId&gt;
-            &lt;scope&gt;test&lt;/scope&gt;
-        &lt;/dependency&gt;
-    &lt;/dependencies&gt;
+ &lt;!-- Testing: JUnit 5 + Mockito + AssertJ --&gt;
+ &lt;dependency&gt;
+ &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+ &lt;artifactId&gt;spring-boot-starter-test&lt;/artifactId&gt;
+ &lt;scope&gt;test&lt;/scope&gt;
+ &lt;/dependency&gt;
+ &lt;/dependencies&gt;
 &lt;/project&gt;</code></pre>
-      </div>
+</div>
 
-      <p>دورة حياة Maven — كل مرحلة بتعتمد على اللي قبلها:</p>
+<p>دورة حياة Maven — كل مرحلة بتعتمد على اللي قبلها:</p>
 
-      <div class="steps" role="list" aria-label="مراحل بناء Maven">
-        <div class="step" role="listitem">
-          <div class="step__node" aria-label="خطوة 1">01</div>
-          <div class="step__content">
-            <div class="step__cmd">mvn clean</div>
-            <p class="step__desc">بيمسح فولدر الـ <code>target</code> — ابدأ دايماً بيها على نظافة.</p>
-          </div>
-        </div>
-        <div class="step" role="listitem">
-          <div class="step__node" aria-label="خطوة 2">02</div>
-          <div class="step__content">
-            <div class="step__cmd">mvn compile</div>
-            <p class="step__desc">بيحول الـ <code>.java</code> لـ <code>.class</code> bytecode.</p>
-          </div>
-        </div>
-        <div class="step" role="listitem">
-          <div class="step__node" aria-label="خطوة 3">03</div>
-          <div class="step__content">
-            <div class="step__cmd">mvn test</div>
-            <p class="step__desc">بيشغل الـ Unit Tests — لو فشل test واحد، الـ build بيوقف.</p>
-          </div>
-        </div>
-        <div class="step" role="listitem">
-          <div class="step__node" aria-label="خطوة 4">04</div>
-          <div class="step__content">
-            <div class="step__cmd">mvn package</div>
-            <p class="step__desc">بيعمل الـ <strong>JAR</strong> النهائي جاهز للـ deployment في الـ <code>target/</code>.</p>
-          </div>
-        </div>
-        <div class="step" role="listitem">
-          <div class="step__node" aria-label="خطوة 5">05</div>
-          <div class="step__content">
-            <div class="step__cmd">mvn spring-boot:run</div>
-            <p class="step__desc">تشغيل سريع للتطوير بدون ما تعمل package كامل.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+<div class="steps" role="list" aria-label="مراحل بناء Maven">
+<div class="step" role="listitem">
+<div class="step__node" aria-label="خطوة 1">01</div>
+<div class="step__content">
+<div class="step__cmd">mvn clean</div>
+<p class="step__desc">بيمسح فولدر الـ<code>target</code> — ابدأ دايماً بيها على نظافة.</p>
+</div>
+</div>
+<div class="step" role="listitem">
+<div class="step__node" aria-label="خطوة 2">02</div>
+<div class="step__content">
+<div class="step__cmd">mvn compile</div>
+<p class="step__desc">بيحول الـ<code>.java</code> لـ<code>.class</code> bytecode.</p>
+</div>
+</div>
+<div class="step" role="listitem">
+<div class="step__node" aria-label="خطوة 3">03</div>
+<div class="step__content">
+<div class="step__cmd">mvn test</div>
+<p class="step__desc">بيشغل الـ Unit Tests — لو فشل test واحد، الـ build بيوقف.</p>
+</div>
+</div>
+<div class="step" role="listitem">
+<div class="step__node" aria-label="خطوة 4">04</div>
+<div class="step__content">
+<div class="step__cmd">mvn package</div>
+<p class="step__desc">بيعمل الـ<strong>JAR</strong> النهائي جاهز للـ deployment في الـ<code>target/</code>.</p>
+</div>
+</div>
+<div class="step" role="listitem">
+<div class="step__node" aria-label="خطوة 5">05</div>
+<div class="step__content">
+<div class="step__cmd">mvn spring-boot:run</div>
+<p class="step__desc">تشغيل سريع للتطوير بدون ما تعمل package كامل.</p>
+</div>
+</div>
+</div>
+</section>
 
-    <!-- ══ 05 — CONFIG ══ -->
-    <section id="config" class="section" aria-labelledby="config-title">
-      <div class="section__header">
-        <span class="section__num" aria-label="قسم خمسة">05</span>
-        <div class="section__titles">
-          <h2 class="section__h2" id="config-title">ملفات الإعدادات</h2>
-          <p class="section__sub">application.yml — Profiles — Externalized Configuration</p>
-        </div>
-      </div>
+<!-- ══ 05 — CONFIG ══ -->
+<section id="config" class="section" aria-labelledby="config-title">
+<div class="section__header">
+<span class="section__num" aria-label="قسم خمسة">05</span>
+<div class="section__titles">
+<h2 class="section__h2" id="config-title">ملفات الإعدادات</h2>
+<p class="section__sub">application.yml — Profiles — Externalized Configuration</p>
+</div>
+</div>
 
-      <p>سبرينج بوت بيقرأ إعداداته من <code>src/main/resources/</code>. في خيارين: <code>.properties</code> أو <code>.yml</code>. أغلب المطورين بيفضلوا الـ <strong>YAML</strong> لأنه هيراركي وواضح.</p>
+<p>سبرينج بوت بيقرأ إعداداته من<code>src/main/resources/</code>. في خيارين:<code>.properties</code> أو<code>.yml</code>. أغلب المطورين بيفضلوا الـ<strong>YAML</strong> لأنه هيراركي وواضح.</p>
 
-      <div class="code-block" role="region" aria-label="مثال: application.yml">
-        <div class="code-block__header">
-          <div class="code-block__dots" aria-hidden="true">
-            <span class="code-block__dot code-block__dot--red"></span>
-            <span class="code-block__dot code-block__dot--amber"></span>
-            <span class="code-block__dot code-block__dot--green"></span>
-          </div>
-          <span class="code-block__lang">YAML — application.yml</span>
-          <button class="code-block__copy" aria-label="نسخ الكود">📋 نسخ</button>
-        </div>
-        <pre><code class="language-yaml">server:
-  port: 8080
-  servlet:
-    context-path: /api
+<div class="code-block" role="region" aria-label="مثال: application.yml">
+<div class="code-block__header">
+<div class="code-block__dots" aria-hidden="true">
+<span class="code-block__dot code-block__dot--red"></span>
+<span class="code-block__dot code-block__dot--amber"></span>
+<span class="code-block__dot code-block__dot--green"></span>
+</div>
+<span class="code-block__lang">YAML — application.yml</span>
+<button class="code-block__copy" aria-label="نسخ الكود"> نسخ</button>
+</div>
+<pre><code class="language-yaml">server:
+ port: 8080
+ servlet:
+ context-path: /api
 
 spring:
-  datasource:
-    url: jdbc:mysql://localhost:3306/mydb
-    username: root
-    password: ${DB_PASSWORD}  # من environment variable — إوعى تحطها هنا!
-    driver-class-name: com.mysql.cj.jdbc.Driver
+ datasource:
+ url: jdbc:mysql://localhost:3306/mydb
+ username: root
+ password: ${DB_PASSWORD} # من environment variable — إوعى تحطها هنا!
+ driver-class-name: com.mysql.cj.jdbc.Driver
 
-  jpa:
-    hibernate:
-      ddl-auto: update     # dev فقط — في prod استخدم validate
-    show-sql: false
-    properties:
-      hibernate:
-        format_sql: true
+ jpa:
+ hibernate:
+ ddl-auto: update # dev فقط — في prod استخدم validate
+ show-sql: false
+ properties:
+ hibernate:
+ format_sql: true
 
-  profiles:
-    active: dev            # بيحمل application-dev.yml
+ profiles:
+ active: dev # بيحمل application-dev.yml
 
 logging:
-  level:
-    com.example: DEBUG
-    org.springframework: WARN</code></pre>
-      </div>
+ level:
+ com.example: DEBUG
+ org.springframework: WARN</code></pre>
+</div>
 
-      <div class="callout callout--warning">
-        <div class="callout__icon-col" aria-hidden="true">⚠️</div>
-        <div class="callout__body">
-          <div class="callout__title">Profiles — بيئات متعددة</div>
-          <p>بتعمل ملفات منفصلة: <code>application-dev.yml</code>، <code>application-prod.yml</code>، <code>application-test.yml</code>. كل بيئة ليها إعداداتها الخاصة بدون ما تلف على الكود.</p>
-        </div>
-      </div>
+<div class="callout callout--warning">
+<div class="callout__icon-col" aria-hidden="true"></div>
+<div class="callout__body">
+<div class="callout__title">Profiles — بيئات متعددة</div>
+<p>بتعمل ملفات منفصلة:<code>application-dev.yml</code>،<code>application-prod.yml</code>،<code>application-test.yml</code>. كل بيئة ليها إعداداتها الخاصة بدون ما تلف على الكود.</p>
+</div>
+</div>
 
-      <div class="code-block" role="region" aria-label="مثال: @Value و @ConfigurationProperties">
-        <div class="code-block__header">
-          <div class="code-block__dots" aria-hidden="true">
-            <span class="code-block__dot code-block__dot--red"></span>
-            <span class="code-block__dot code-block__dot--amber"></span>
-            <span class="code-block__dot code-block__dot--green"></span>
-          </div>
-          <span class="code-block__lang">Java — قراءة الإعدادات</span>
-          <button class="code-block__copy" aria-label="نسخ الكود">📋 نسخ</button>
-        </div>
-        <pre><code class="language-java">// الطريقة الأولى: @Value لقيمة واحدة
+<div class="code-block" role="region" aria-label="مثال: @Value و @ConfigurationProperties">
+<div class="code-block__header">
+<div class="code-block__dots" aria-hidden="true">
+<span class="code-block__dot code-block__dot--red"></span>
+<span class="code-block__dot code-block__dot--amber"></span>
+<span class="code-block__dot code-block__dot--green"></span>
+</div>
+<span class="code-block__lang">Java — قراءة الإعدادات</span>
+<button class="code-block__copy" aria-label="نسخ الكود"> نسخ</button>
+</div>
+<pre><code class="language-java">// الطريقة الأولى: @Value لقيمة واحدة
 @Service
 public class EmailService {
-    @Value("${app.email.from}")
-    private String fromEmail;
+ @Value("${app.email.from}")
+ private String fromEmail;
 }
 
 // الطريقة الأفضل: @ConfigurationProperties لمجموعة إعدادات
 @ConfigurationProperties(prefix = "app.email")
 @Component
 public class EmailProperties {
-    private String from;
-    private String replyTo;
-    private int maxRetries = 3;   // قيمة افتراضية
-    // getters & setters
+ private String from;
+ private String replyTo;
+ private int maxRetries = 3; // قيمة افتراضية
+ // getters & setters
 }</code></pre>
-      </div>
-    </section>
+</div>
+</section>
 
-    <!-- ══ 06 — BEANS ══ -->
-    <section id="beans" class="section" aria-labelledby="beans-title">
-      <div class="section__header">
-        <span class="section__num" aria-label="قسم ستة">06</span>
-        <div class="section__titles">
-          <h2 class="section__h2" id="beans-title">حياة الـ Beans وإدارتها</h2>
-          <p class="section__sub">Stereotype Annotations — Bean Scopes — Lifecycle</p>
-        </div>
-      </div>
+<!-- ══ 06 — BEANS ══ -->
+<section id="beans" class="section" aria-labelledby="beans-title">
+<div class="section__header">
+<span class="section__num" aria-label="قسم ستة">06</span>
+<div class="section__titles">
+<h2 class="section__h2" id="beans-title">حياة الـ Beans وإدارتها</h2>
+<p class="section__sub">Stereotype Annotations — Bean Scopes — Lifecycle</p>
+</div>
+</div>
 
-      <p>الـ <strong>Bean</strong> هو أي object سبرينج هو اللي عمله وهو اللي بيديره طول فترة حياة البرنامج داخل الـ <strong>ApplicationContext</strong>.</p>
+<p>الـ<strong>Bean</strong> هو أي object سبرينج هو اللي عمله وهو اللي بيديره طول فترة حياة البرنامج داخل الـ<strong>ApplicationContext</strong>.</p>
 
-      <div class="table-wrap">
-        <table>
-          <caption class="sr-only">Stereotype Annotations في Spring</caption>
-          <thead>
-            <tr>
-              <th scope="col">Annotation</th>
-              <th scope="col">الطبقة</th>
-              <th scope="col">الوظيفة</th>
-              <th scope="col">ميزة إضافية</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><span class="badge">@Component</span></td>
-              <td>أي طبقة</td>
-              <td>الأساس — "يا سبرينج خد الكلاس ده عندك"</td>
-              <td>Generic</td>
-            </tr>
-            <tr>
-              <td><span class="badge">@Service</span></td>
-              <td>Business Logic</td>
-              <td>مكان الـ Logic والحسابات</td>
-              <td>Semantic clarity</td>
-            </tr>
-            <tr>
-              <td><span class="badge">@Repository</span></td>
-              <td>Data Access</td>
-              <td>كلام مع الداتابيز</td>
-              <td>بترجم SQL exceptions</td>
-            </tr>
-            <tr>
-              <td><span class="badge">@Controller</span></td>
-              <td>Web Layer</td>
-              <td>استقبال الـ HTTP requests</td>
-              <td>مع <code>@ResponseBody</code></td>
-            </tr>
-            <tr>
-              <td><span class="badge">@RestController</span></td>
-              <td>Web Layer</td>
-              <td>Controller + ResponseBody معاً</td>
-              <td>للـ REST APIs</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+<div class="table-wrap">
+<table>
+<caption class="sr-only">Stereotype Annotations في Spring</caption>
+<thead>
+<tr>
+<th scope="col">Annotation</th>
+<th scope="col">الطبقة</th>
+<th scope="col">الوظيفة</th>
+<th scope="col">ميزة إضافية</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="badge">@Component</span></td>
+<td>أي طبقة</td>
+<td>الأساس — "يا سبرينج خد الكلاس ده عندك"</td>
+<td>Generic</td>
+</tr>
+<tr>
+<td><span class="badge">@Service</span></td>
+<td>Business Logic</td>
+<td>مكان الـ Logic والحسابات</td>
+<td>Semantic clarity</td>
+</tr>
+<tr>
+<td><span class="badge">@Repository</span></td>
+<td>Data Access</td>
+<td>كلام مع الداتابيز</td>
+<td>بترجم SQL exceptions</td>
+</tr>
+<tr>
+<td><span class="badge">@Controller</span></td>
+<td>Web Layer</td>
+<td>استقبال الـ HTTP requests</td>
+<td>مع<code>@ResponseBody</code></td>
+</tr>
+<tr>
+<td><span class="badge">@RestController</span></td>
+<td>Web Layer</td>
+<td>Controller + ResponseBody معاً</td>
+<td>للـ REST APIs</td>
+</tr>
+</tbody>
+</table>
+</div>
 
-      <p class="mt-6"><strong>Bean Scopes — عدد النسخ:</strong></p>
-      <div class="compare-grid">
-        <div class="callout callout--success" style="margin:0">
-          <div class="callout__icon-col" aria-hidden="true">1️⃣</div>
-          <div class="callout__body">
-            <div class="callout__title">Singleton (الافتراضي)</div>
-            <p>نسخة واحدة بس للمشروع كله. الأسرع والأوفر في الـ memory.</p>
-            <p><span class="badge">@Scope("singleton")</span></p>
-          </div>
-        </div>
-        <div class="callout callout--info" style="margin:0">
-          <div class="callout__icon-col" aria-hidden="true">♾️</div>
-          <div class="callout__body">
-            <div class="callout__title">Prototype</div>
-            <p>نسخة جديدة كل ما تطلب الـ Bean من الـ Context.</p>
-            <p><span class="badge badge--sky">@Scope("prototype")</span></p>
-          </div>
-        </div>
-        <div class="callout callout--tip" style="margin:0">
-          <div class="callout__icon-col" aria-hidden="true">🌐</div>
-          <div class="callout__body">
-            <div class="callout__title">Request</div>
-            <p>نسخة جديدة لكل HTTP request. للتطبيقات الويب بس.</p>
-            <p><span class="badge badge--violet">@RequestScope</span></p>
-          </div>
-        </div>
-        <div class="callout callout--warning" style="margin:0">
-          <div class="callout__icon-col" aria-hidden="true">👤</div>
-          <div class="callout__body">
-            <div class="callout__title">Session</div>
-            <p>نسخة لكل User Session. بيعيش طول ما اليوزر متصل.</p>
-            <p><span class="badge badge--amber">@SessionScope</span></p>
-          </div>
-        </div>
-      </div>
-    </section>
+<p class="mt-6"><strong>Bean Scopes — عدد النسخ:</strong></p>
+<div class="compare-grid">
+<div class="callout callout--success" style="margin:0">
+<div class="callout__icon-col" aria-hidden="true">1⃣</div>
+<div class="callout__body">
+<div class="callout__title">Singleton (الافتراضي)</div>
+<p>نسخة واحدة بس للمشروع كله. الأسرع والأوفر في الـ memory.</p>
+<p><span class="badge">@Scope("singleton")</span></p>
+</div>
+</div>
+<div class="callout callout--info" style="margin:0">
+<div class="callout__icon-col" aria-hidden="true"></div>
+<div class="callout__body">
+<div class="callout__title">Prototype</div>
+<p>نسخة جديدة كل ما تطلب الـ Bean من الـ Context.</p>
+<p><span class="badge badge--sky">@Scope("prototype")</span></p>
+</div>
+</div>
+<div class="callout callout--tip" style="margin:0">
+<div class="callout__icon-col" aria-hidden="true"></div>
+<div class="callout__body">
+<div class="callout__title">Request</div>
+<p>نسخة جديدة لكل HTTP request. للتطبيقات الويب بس.</p>
+<p><span class="badge badge--violet">@RequestScope</span></p>
+</div>
+</div>
+<div class="callout callout--warning" style="margin:0">
+<div class="callout__icon-col" aria-hidden="true"></div>
+<div class="callout__body">
+<div class="callout__title">Session</div>
+<p>نسخة لكل User Session. بيعيش طول ما اليوزر متصل.</p>
+<p><span class="badge badge--amber">@SessionScope</span></p>
+</div>
+</div>
+</div>
+</section>
 
-    <!-- ══ 07 — MVC ══ -->
-    <section id="mvc" class="section" aria-labelledby="mvc-title">
-      <div class="section__header">
-        <span class="section__num" aria-label="قسم سبعة">07</span>
-        <div class="section__titles">
-          <h2 class="section__h2" id="mvc-title">تطوير الـ REST APIs</h2>
-          <p class="section__sub">Spring MVC — @RestController — ResponseEntity — Validation</p>
-        </div>
-      </div>
+<!-- ══ 07 — MVC ══ -->
+<section id="mvc" class="section" aria-labelledby="mvc-title">
+<div class="section__header">
+<span class="section__num" aria-label="قسم سبعة">07</span>
+<div class="section__titles">
+<h2 class="section__h2" id="mvc-title">تطوير الـ REST APIs</h2>
+<p class="section__sub">Spring MVC — @RestController — ResponseEntity — Validation</p>
+</div>
+</div>
 
-      <p>الـ <strong>Controller</strong> هو الـ Layer اللي بيستقبل الـ HTTP requests ويرجع responses. مبدأ مهم: الـ Controller مسؤوليته الوحيدة هي استقبال وتحويل — أي لوجيك حطه في الـ Service.</p>
+<p>الـ<strong>Controller</strong> هو الـ Layer اللي بيستقبل الـ HTTP requests ويرجع responses. مبدأ مهم: الـ Controller مسؤوليته الوحيدة هي استقبال وتحويل — أي لوجيك حطه في الـ Service.</p>
 
-      <div class="code-block" role="region" aria-label="مثال: REST Controller متكامل">
-        <div class="code-block__header">
-          <div class="code-block__dots" aria-hidden="true">
-            <span class="code-block__dot code-block__dot--red"></span>
-            <span class="code-block__dot code-block__dot--amber"></span>
-            <span class="code-block__dot code-block__dot--green"></span>
-          </div>
-          <span class="code-block__lang">Java — UserController.java</span>
-          <button class="code-block__copy" aria-label="نسخ الكود">📋 نسخ</button>
-        </div>
-        <pre><code class="language-java">@RestController                      // @Controller + @ResponseBody
+<div class="code-block" role="region" aria-label="مثال: REST Controller متكامل">
+<div class="code-block__header">
+<div class="code-block__dots" aria-hidden="true">
+<span class="code-block__dot code-block__dot--red"></span>
+<span class="code-block__dot code-block__dot--amber"></span>
+<span class="code-block__dot code-block__dot--green"></span>
+</div>
+<span class="code-block__lang">Java — UserController.java</span>
+<button class="code-block__copy" aria-label="نسخ الكود"> نسخ</button>
+</div>
+<pre><code class="language-java">@RestController // @Controller + @ResponseBody
 @RequestMapping("/api/v1/users")
-@RequiredArgsConstructor             // Lombok: بيعمل Constructor Injection أوتوماتيك
+@RequiredArgsConstructor // Lombok: بيعمل Constructor Injection أوتوماتيك
 public class UserController {
 
-    private final UserService userService;
+ private final UserService userService;
 
-    // GET /api/v1/users — جيب كل اليوزرز مع Pagination
-    @GetMapping
-    public ResponseEntity&lt;Page&lt;UserDto&gt;&gt; getAllUsers(
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size) {
-        return ResponseEntity.ok(userService.findAll(page, size));
-    }
+ // GET /api/v1/users — جيب كل اليوزرز مع Pagination
+ @GetMapping
+ public ResponseEntity&lt;Page&lt;UserDto&gt;&gt; getAllUsers(
+ @RequestParam(defaultValue = "0") int page,
+ @RequestParam(defaultValue = "10") int size) {
+ return ResponseEntity.ok(userService.findAll(page, size));
+ }
 
-    // GET /api/v1/users/{id} — جيب يوزر بالـ id
-    @GetMapping("/{id}")
-    public ResponseEntity&lt;UserDto&gt; getUser(@PathVariable Long id) {
-        return ResponseEntity.ok(userService.findById(id));
-    }
+ // GET /api/v1/users/{id} — جيب يوزر بالـ id
+ @GetMapping("/{id}")
+ public ResponseEntity&lt;UserDto&gt; getUser(@PathVariable Long id) {
+ return ResponseEntity.ok(userService.findById(id));
+ }
 
-    // POST /api/v1/users — إنشاء يوزر جديد
-    @PostMapping
-    public ResponseEntity&lt;UserDto&gt; createUser(
-            @Valid @RequestBody CreateUserRequest request) {  // @Valid = تشغيل الـ Validation
-        UserDto created = userService.create(request);
-        URI location = URI.create("/api/v1/users/" + created.getId());
-        return ResponseEntity.created(location).body(created);  // 201 Created
-    }
+ // POST /api/v1/users — إنشاء يوزر جديد
+ @PostMapping
+ public ResponseEntity&lt;UserDto&gt; createUser(
+ @Valid @RequestBody CreateUserRequest request) { // @Valid = تشغيل الـ Validation
+ UserDto created = userService.create(request);
+ URI location = URI.create("/api/v1/users/" + created.getId());
+ return ResponseEntity.created(location).body(created); // 201 Created
+ }
 
-    // PUT /api/v1/users/{id} — تحديث يوزر
-    @PutMapping("/{id}")
-    public ResponseEntity&lt;UserDto&gt; updateUser(
-            @PathVariable Long id,
-            @Valid @RequestBody UpdateUserRequest request) {
-        return ResponseEntity.ok(userService.update(id, request));
-    }
+ // PUT /api/v1/users/{id} — تحديث يوزر
+ @PutMapping("/{id}")
+ public ResponseEntity&lt;UserDto&gt; updateUser(
+ @PathVariable Long id,
+ @Valid @RequestBody UpdateUserRequest request) {
+ return ResponseEntity.ok(userService.update(id, request));
+ }
 
-    // DELETE /api/v1/users/{id} — حذف يوزر
-    @DeleteMapping("/{id}")
-    public ResponseEntity&lt;Void&gt; deleteUser(@PathVariable Long id) {
-        userService.delete(id);
-        return ResponseEntity.noContent().build();  // 204 No Content
-    }
+ // DELETE /api/v1/users/{id} — حذف يوزر
+ @DeleteMapping("/{id}")
+ public ResponseEntity&lt;Void&gt; deleteUser(@PathVariable Long id) {
+ userService.delete(id);
+ return ResponseEntity.noContent().build(); // 204 No Content
+ }
 }</code></pre>
-      </div>
+</div>
 
-      <div class="table-wrap">
-        <table>
-          <caption class="sr-only">طرق استقبال البيانات في Spring MVC</caption>
-          <thead>
-            <tr>
-              <th scope="col">Annotation</th>
-              <th scope="col">المكان</th>
-              <th scope="col">مثال</th>
-              <th scope="col">متى نستخدمه</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><span class="badge">@PathVariable</span></td>
-              <td>جوه الـ URL path</td>
-              <td><code>/users/{id}</code></td>
-              <td>تحديد resource محدد</td>
-            </tr>
-            <tr>
-              <td><span class="badge">@RequestParam</span></td>
-              <td>بعد الـ <code>?</code></td>
-              <td><code>?page=1&amp;size=10</code></td>
-              <td>فلترة وبحث وPagination</td>
-            </tr>
-            <tr>
-              <td><span class="badge">@RequestBody</span></td>
-              <td>HTTP Body</td>
-              <td>JSON object</td>
-              <td>إرسال بيانات في POST/PUT</td>
-            </tr>
-            <tr>
-              <td><span class="badge">@RequestHeader</span></td>
-              <td>HTTP Headers</td>
-              <td><code>Authorization</code></td>
-              <td>Token والـ metadata</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+<div class="table-wrap">
+<table>
+<caption class="sr-only">طرق استقبال البيانات في Spring MVC</caption>
+<thead>
+<tr>
+<th scope="col">Annotation</th>
+<th scope="col">المكان</th>
+<th scope="col">مثال</th>
+<th scope="col">متى نستخدمه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="badge">@PathVariable</span></td>
+<td>جوه الـ URL path</td>
+<td><code>/users/{id}</code></td>
+<td>تحديد resource محدد</td>
+</tr>
+<tr>
+<td><span class="badge">@RequestParam</span></td>
+<td>بعد الـ<code>?</code></td>
+<td><code>?page=1&amp;size=10</code></td>
+<td>فلترة وبحث وPagination</td>
+</tr>
+<tr>
+<td><span class="badge">@RequestBody</span></td>
+<td>HTTP Body</td>
+<td>JSON object</td>
+<td>إرسال بيانات في POST/PUT</td>
+</tr>
+<tr>
+<td><span class="badge">@RequestHeader</span></td>
+<td>HTTP Headers</td>
+<td><code>Authorization</code></td>
+<td>Token والـ metadata</td>
+</tr>
+</tbody>
+</table>
+</div>
 
-      <div class="callout callout--info">
-        <div class="callout__icon-col" aria-hidden="true">🔍</div>
-        <div class="callout__body">
-          <div class="callout__title">Bean Validation — @Valid</div>
-          <p>بتحط annotations على الـ DTO زي <code>@NotNull</code>، <code>@Size</code>، <code>@Email</code> وسبرينج بيتحقق منهم أوتوماتيك قبل ما الريكويست يوصل للـ Service.</p>
-        </div>
-      </div>
-    </section>
+<div class="callout callout--info">
+<div class="callout__icon-col" aria-hidden="true"></div>
+<div class="callout__body">
+<div class="callout__title">Bean Validation — @Valid</div>
+<p>بتحط annotations على الـ DTO زي<code>@NotNull</code>،<code>@Size</code>،<code>@Email</code> وسبرينج بيتحقق منهم أوتوماتيك قبل ما الريكويست يوصل للـ Service.</p>
+</div>
+</div>
+</section>
 
-    <!-- ══ 08 — DATA JPA ══ -->
-    <section id="data" class="section" aria-labelledby="data-title">
-      <div class="section__header">
-        <span class="section__num" aria-label="قسم ثمانية">08</span>
-        <div class="section__titles">
-          <h2 class="section__h2" id="data-title">التعامل مع البيانات</h2>
-          <p class="section__sub">Spring Data JPA — Hibernate — Repositories — Transactions</p>
-        </div>
-      </div>
+<!-- ══ 08 — DATA JPA ══ -->
+<section id="data" class="section" aria-labelledby="data-title">
+<div class="section__header">
+<span class="section__num" aria-label="قسم ثمانية">08</span>
+<div class="section__titles">
+<h2 class="section__h2" id="data-title">التعامل مع البيانات</h2>
+<p class="section__sub">Spring Data JPA — Hibernate — Repositories — Transactions</p>
+</div>
+</div>
 
-      <p>الـ <strong>JPA</strong> هو الـ Standard، والـ <strong>Hibernate</strong> هو الـ Implementation اللي بينفذ الكلام في الخلفية. سبرينج خلانا نتعامل معاهم بـ <strong>Repositories</strong> من غير ما نكتب SQL يدوي — وده بيوفر وقت ضخم.</p>
+<p>الـ<strong>JPA</strong> هو الـ Standard، والـ<strong>Hibernate</strong> هو الـ Implementation اللي بينفذ الكلام في الخلفية. سبرينج خلانا نتعامل معاهم بـ<strong>Repositories</strong> من غير ما نكتب SQL يدوي — وده بيوفر وقت ضخم.</p>
 
-      <div class="code-block" role="region" aria-label="مثال: Entity و Repository">
-        <div class="code-block__header">
-          <div class="code-block__dots" aria-hidden="true">
-            <span class="code-block__dot code-block__dot--red"></span>
-            <span class="code-block__dot code-block__dot--amber"></span>
-            <span class="code-block__dot code-block__dot--green"></span>
-          </div>
-          <span class="code-block__lang">Java — Entity + Repository + Service</span>
-          <button class="code-block__copy" aria-label="نسخ الكود">📋 نسخ</button>
-        </div>
-        <pre><code class="language-java">// ════ Entity ════
+<div class="code-block" role="region" aria-label="مثال: Entity و Repository">
+<div class="code-block__header">
+<div class="code-block__dots" aria-hidden="true">
+<span class="code-block__dot code-block__dot--red"></span>
+<span class="code-block__dot code-block__dot--amber"></span>
+<span class="code-block__dot code-block__dot--green"></span>
+</div>
+<span class="code-block__lang">Java — Entity + Repository + Service</span>
+<button class="code-block__copy" aria-label="نسخ الكود"> نسخ</button>
+</div>
+<pre><code class="language-java">// ════ Entity ════
 @Entity
 @Table(name = "users")
 public class User {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+ @Id
+ @GeneratedValue(strategy = GenerationType.IDENTITY)
+ private Long id;
 
-    @Column(nullable = false, length = 100)
-    private String name;
+ @Column(nullable = false, length = 100)
+ private String name;
 
-    @Column(unique = true, nullable = false)
-    private String email;
+ @Column(unique = true, nullable = false)
+ private String email;
 
-    @Enumerated(EnumType.STRING)
-    private UserStatus status = UserStatus.ACTIVE;
+ @Enumerated(EnumType.STRING)
+ private UserStatus status = UserStatus.ACTIVE;
 
-    @CreationTimestamp
-    private LocalDateTime createdAt;
+ @CreationTimestamp
+ private LocalDateTime createdAt;
 
-    // constructors, getters, setters
+ // constructors, getters, setters
 }
 
 // ════ Repository — مش محتاج تكتب أي implementation ════
 public interface UserRepository extends JpaRepository&lt;User, Long&gt; {
 
-    // سبرينج بيولد SQL أوتوماتيك من اسم الميثود
-    Optional&lt;User&gt; findByEmail(String email);
+ // سبرينج بيولد SQL أوتوماتيك من اسم الميثود
+ Optional&lt;User&gt; findByEmail(String email);
 
-    List&lt;User&gt; findByStatusAndNameContainingIgnoreCase(
-            UserStatus status, String name);
+ List&lt;User&gt; findByStatusAndNameContainingIgnoreCase(
+ UserStatus status, String name);
 
-    boolean existsByEmail(String email);
+ boolean existsByEmail(String email);
 
-    // JPQL Query لو الميثود معقدة
-    @Query("SELECT u FROM User u WHERE u.createdAt >= :date AND u.status = 'ACTIVE'")
-    List&lt;User&gt; findActiveUsersAfter(@Param("date") LocalDateTime date);
+ // JPQL Query لو الميثود معقدة
+ @Query("SELECT u FROM User u WHERE u.createdAt >= :date AND u.status = 'ACTIVE'")
+ List&lt;User&gt; findActiveUsersAfter(@Param("date") LocalDateTime date);
 }
 
 // ════ Service مع Transactions ════
 @Service
-@Transactional(readOnly = true)  // الافتراضي للقراءة
+@Transactional(readOnly = true) // الافتراضي للقراءة
 public class UserService {
 
-    private final UserRepository userRepository;
+ private final UserRepository userRepository;
 
-    public UserService(UserRepository userRepository) {
-        this.userRepository = userRepository;
-    }
+ public UserService(UserRepository userRepository) {
+ this.userRepository = userRepository;
+ }
 
-    public UserDto findById(Long id) {
-        return userRepository.findById(id)
-            .map(UserDto::from)
-            .orElseThrow(() -&gt; new ResourceNotFoundException("User", id));
-    }
+ public UserDto findById(Long id) {
+ return userRepository.findById(id)
+ .map(UserDto::from)
+ .orElseThrow(() -&gt; new ResourceNotFoundException("User", id));
+ }
 
-    @Transactional  // override للكتابة
-    public UserDto create(CreateUserRequest request) {
-        if (userRepository.existsByEmail(request.getEmail())) {
-            throw new DuplicateEmailException(request.getEmail());
-        }
-        User user = new User(request.getName(), request.getEmail());
-        return UserDto.from(userRepository.save(user));
-    }
+ @Transactional // override للكتابة
+ public UserDto create(CreateUserRequest request) {
+ if (userRepository.existsByEmail(request.getEmail())) {
+ throw new DuplicateEmailException(request.getEmail());
+ }
+ User user = new User(request.getName(), request.getEmail());
+ return UserDto.from(userRepository.save(user));
+ }
 }</code></pre>
-      </div>
+</div>
 
-      <div class="callout callout--warning">
-        <div class="callout__icon-col" aria-hidden="true">🔒</div>
-        <div class="callout__body">
-          <div class="callout__title">@Transactional — مهم جداً</div>
-          <p>لو عملت عمليتين كتابة في الـ service method، وواحدة فشلت، سبرينج بيعمل <strong>Rollback</strong> للاتنين معاً. مش هتلاقي حالة إن نص البيانات اتحفظ والنص التاني لأ.</p>
-          <p>استخدم <code>readOnly = true</code> دايماً على الـ read methods — بيتحسن الـ performance وبيمنع التعديل بالغلط.</p>
-        </div>
-      </div>
-    </section>
+<div class="callout callout--warning">
+<div class="callout__icon-col" aria-hidden="true"></div>
+<div class="callout__body">
+<div class="callout__title">@Transactional — مهم جداً</div>
+<p>لو عملت عمليتين كتابة في الـ service method، وواحدة فشلت، سبرينج بيعمل<strong>Rollback</strong> للاتنين معاً. مش هتلاقي حالة إن نص البيانات اتحفظ والنص التاني لأ.</p>
+<p>استخدم<code>readOnly = true</code> دايماً على الـ read methods — بيتحسن الـ performance وبيمنع التعديل بالغلط.</p>
+</div>
+</div>
+</section>
 
-    <!-- ══ 09 — SECURITY ══ -->
-    <section id="security" class="section" aria-labelledby="security-title">
-      <div class="section__header">
-        <span class="section__num" aria-label="قسم تسعة">09</span>
-        <div class="section__titles">
-          <h2 class="section__h2" id="security-title">التأمين — Spring Security</h2>
-          <p class="section__sub">Filter Chain — Authentication — Authorization — JWT</p>
-        </div>
-      </div>
+<!-- ══ 09 — SECURITY ══ -->
+<section id="security" class="section" aria-labelledby="security-title">
+<div class="section__header">
+<span class="section__num" aria-label="قسم تسعة">09</span>
+<div class="section__titles">
+<h2 class="section__h2" id="security-title">التأمين — Spring Security</h2>
+<p class="section__sub">Filter Chain — Authentication — Authorization — JWT</p>
+</div>
+</div>
 
-      <p>سبرينج سيكيورتي بيعتمد على سلسلة من الـ <strong>Security Filters</strong> — كل ريكويست بيعدي عليها بالترتيب قبل ما يوصل للـ Controller.</p>
+<p>سبرينج سيكيورتي بيعتمد على سلسلة من الـ<strong>Security Filters</strong> — كل ريكويست بيعدي عليها بالترتيب قبل ما يوصل للـ Controller.</p>
 
-      <dl class="def-list">
-        <div class="def-item">
-          <dt>🙋 Authentication — إنت مين؟</dt>
-          <dd>التحقق من هوية اليوزر. غالباً بيدي username وpassword وسبرينج بيتحقق منهم ويرجع JWT Token يستخدمه في الـ requests الجاية.</dd>
-        </div>
-        <div class="def-item">
-          <dt>✅ Authorization — مسموح لك بإيه؟</dt>
-          <dd>بعد ما عرفنا اليوزر مين، بنشوف عنده Role أدمن <code>ADMIN</code> ولا مستخدم عادي <code>USER</code> ونقرر يدخل الـ endpoint ده ولا لأ.</dd>
-        </div>
-      </dl>
+<dl class="def-list">
+<div class="def-item">
+<dt> Authentication — إنت مين؟</dt>
+<dd>التحقق من هوية اليوزر. غالباً بيدي username وpassword وسبرينج بيتحقق منهم ويرجع JWT Token يستخدمه في الـ requests الجاية.</dd>
+</div>
+<div class="def-item">
+<dt> Authorization — مسموح لك بإيه؟</dt>
+<dd>بعد ما عرفنا اليوزر مين، بنشوف عنده Role أدمن<code>ADMIN</code> ولا مستخدم عادي<code>USER</code> ونقرر يدخل الـ endpoint ده ولا لأ.</dd>
+</div>
+</dl>
 
-      <div class="code-block" role="region" aria-label="مثال: Spring Security Configuration">
-        <div class="code-block__header">
-          <div class="code-block__dots" aria-hidden="true">
-            <span class="code-block__dot code-block__dot--red"></span>
-            <span class="code-block__dot code-block__dot--amber"></span>
-            <span class="code-block__dot code-block__dot--green"></span>
-          </div>
-          <span class="code-block__lang">Java — SecurityConfig.java (Spring Boot 3)</span>
-          <button class="code-block__copy" aria-label="نسخ الكود">📋 نسخ</button>
-        </div>
-        <pre><code class="language-java">@Configuration
+<div class="code-block" role="region" aria-label="مثال: Spring Security Configuration">
+<div class="code-block__header">
+<div class="code-block__dots" aria-hidden="true">
+<span class="code-block__dot code-block__dot--red"></span>
+<span class="code-block__dot code-block__dot--amber"></span>
+<span class="code-block__dot code-block__dot--green"></span>
+</div>
+<span class="code-block__lang">Java — SecurityConfig.java (Spring Boot 3)</span>
+<button class="code-block__copy" aria-label="نسخ الكود"> نسخ</button>
+</div>
+<pre><code class="language-java">@Configuration
 @EnableWebSecurity
-@EnableMethodSecurity  // بيفعّل @PreAuthorize على الـ methods
+@EnableMethodSecurity // بيفعّل @PreAuthorize على الـ methods
 public class SecurityConfig {
 
-    private final JwtAuthFilter jwtAuthFilter;
+ private final JwtAuthFilter jwtAuthFilter;
 
-    public SecurityConfig(JwtAuthFilter jwtAuthFilter) {
-        this.jwtAuthFilter = jwtAuthFilter;
-    }
+ public SecurityConfig(JwtAuthFilter jwtAuthFilter) {
+ this.jwtAuthFilter = jwtAuthFilter;
+ }
 
-    @Bean
-    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-        return http
-            .csrf(AbstractHttpConfigurer::disable)           // REST APIs مش محتاجة CSRF
-            .sessionManagement(s -&gt;
-                s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))  // JWT = no sessions
-            .authorizeHttpRequests(auth -&gt; auth
-                .requestMatchers("/api/auth/**").permitAll()               // login/register مفتوح
-                .requestMatchers("/api/admin/**").hasRole("ADMIN")         // أدمن بس
-                .requestMatchers(HttpMethod.GET, "/api/**").hasAnyRole("USER", "ADMIN")
-                .anyRequest().authenticated()                              // باقي الـ endpoints: لازم login
-            )
-            .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
-            .build();
-    }
+ @Bean
+ public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+ return http
+ .csrf(AbstractHttpConfigurer::disable) // REST APIs مش محتاجة CSRF
+ .sessionManagement(s -&gt;
+ s.sessionCreationPolicy(SessionCreationPolicy.STATELESS)) // JWT = no sessions
+ .authorizeHttpRequests(auth -&gt; auth
+ .requestMatchers("/api/auth/**").permitAll() // login/register مفتوح
+ .requestMatchers("/api/admin/**").hasRole("ADMIN") // أدمن بس
+ .requestMatchers(HttpMethod.GET, "/api/**").hasAnyRole("USER", "ADMIN")
+ .anyRequest().authenticated() // باقي الـ endpoints: لازم login
+ )
+ .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
+ .build();
+ }
 
-    @Bean
-    public PasswordEncoder passwordEncoder() {
-        // BCrypt: هاش قوي — إوعى تستخدم MD5 أو SHA!
-        return new BCryptPasswordEncoder(12);  // cost factor 12 = أمان عالي
-    }
+ @Bean
+ public PasswordEncoder passwordEncoder() {
+ // BCrypt: هاش قوي — إوعى تستخدم MD5 أو SHA!
+ return new BCryptPasswordEncoder(12); // cost factor 12 = أمان عالي
+ }
 
-    @Bean
-    public AuthenticationManager authManager(AuthenticationConfiguration config)
-            throws Exception {
-        return config.getAuthenticationManager();
-    }
+ @Bean
+ public AuthenticationManager authManager(AuthenticationConfiguration config)
+ throws Exception {
+ return config.getAuthenticationManager();
+ }
 }</code></pre>
-      </div>
+</div>
 
-      <div class="callout callout--danger">
-        <div class="callout__icon-col" aria-hidden="true">🚨</div>
-        <div class="callout__body">
-          <div class="callout__title">قواعد الأمان — إوعى تكسرها</div>
-          <ul>
-            <li>متشيلش الباسورد في الداتابيز زي ما هو — دايماً <strong>BCrypt</strong></li>
-            <li>متشيلش secrets في الكود — استخدم <strong>Environment Variables</strong> أو Vault</li>
-            <li>متستخدمش <code>MD5</code> أو <code>SHA-1</code> للباسوردات — ضعيفين جداً</li>
-            <li>دايماً validate الـ input قبل ما يتحفظ — SQL Injection ممكن يتجاوز الـ JPA</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+<div class="callout callout--danger">
+<div class="callout__icon-col" aria-hidden="true"></div>
+<div class="callout__body">
+<div class="callout__title">قواعد الأمان — إوعى تكسرها</div>
+<ul>
+<li>متشيلش الباسورد في الداتابيز زي ما هو — دايماً<strong>BCrypt</strong></li>
+<li>متشيلش secrets في الكود — استخدم<strong>Environment Variables</strong> أو Vault</li>
+<li>متستخدمش<code>MD5</code> أو<code>SHA-1</code> للباسوردات — ضعيفين جداً</li>
+<li>دايماً validate الـ input قبل ما يتحفظ — SQL Injection ممكن يتجاوز الـ JPA</li>
+</ul>
+</div>
+</div>
+</section>
 
-    <!-- ══ 10 — TESTING ══ -->
-    <section id="testing" class="section" aria-labelledby="testing-title">
-      <div class="section__header">
-        <span class="section__num" aria-label="قسم عشرة">10</span>
-        <div class="section__titles">
-          <h2 class="section__h2" id="testing-title">الاختبار — Testing</h2>
-          <p class="section__sub">JUnit 5 — Mockito — @SpringBootTest — Testcontainers</p>
-        </div>
-      </div>
+<!-- ══ 10 — TESTING ══ -->
+<section id="testing" class="section" aria-labelledby="testing-title">
+<div class="section__header">
+<span class="section__num" aria-label="قسم عشرة">10</span>
+<div class="section__titles">
+<h2 class="section__h2" id="testing-title">الاختبار — Testing</h2>
+<p class="section__sub">JUnit 5 — Mockito — @SpringBootTest — Testcontainers</p>
+</div>
+</div>
 
-      <p>التستنج هو اللي بيخليك تنام مرتاح وإن كودك مش هيبوظ لما تعدل فيه بعدين. مبدأ <strong>AAA</strong> (Arrange-Act-Assert) هو الطريقة الصح لتنظيم كل test.</p>
+<p>التستنج هو اللي بيخليك تنام مرتاح وإن كودك مش هيبوظ لما تعدل فيه بعدين. مبدأ<strong>AAA</strong> (Arrange-Act-Assert) هو الطريقة الصح لتنظيم كل test.</p>
 
-      <div class="code-block" role="region" aria-label="مثال: Unit Test بـ Mockito">
-        <div class="code-block__header">
-          <div class="code-block__dots" aria-hidden="true">
-            <span class="code-block__dot code-block__dot--red"></span>
-            <span class="code-block__dot code-block__dot--amber"></span>
-            <span class="code-block__dot code-block__dot--green"></span>
-          </div>
-          <span class="code-block__lang">Java — Unit Test (Mockito)</span>
-          <button class="code-block__copy" aria-label="نسخ الكود">📋 نسخ</button>
-        </div>
-        <pre><code class="language-java">@ExtendWith(MockitoExtension.class)
+<div class="code-block" role="region" aria-label="مثال: Unit Test بـ Mockito">
+<div class="code-block__header">
+<div class="code-block__dots" aria-hidden="true">
+<span class="code-block__dot code-block__dot--red"></span>
+<span class="code-block__dot code-block__dot--amber"></span>
+<span class="code-block__dot code-block__dot--green"></span>
+</div>
+<span class="code-block__lang">Java — Unit Test (Mockito)</span>
+<button class="code-block__copy" aria-label="نسخ الكود"> نسخ</button>
+</div>
+<pre><code class="language-java">@ExtendWith(MockitoExtension.class)
 class UserServiceTest {
 
-    @Mock
-    private UserRepository userRepository;  // Mock — مش داتابيز حقيقية
+ @Mock
+ private UserRepository userRepository; // Mock — مش داتابيز حقيقية
 
-    @InjectMocks
-    private UserService userService;        // الـ system under test
+ @InjectMocks
+ private UserService userService; // الـ system under test
 
-    // ── Happy Path ──────────────────────────────
-    @Test
-    @DisplayName("يلازم ينشئ يوزر لو الإيميل مش موجود")
-    void createUser_ShouldSucceed_WhenEmailNotExists() {
-        // Arrange
-        CreateUserRequest request = new CreateUserRequest("أحمد", "ahmed@test.com");
-        when(userRepository.existsByEmail("ahmed@test.com")).thenReturn(false);
-        when(userRepository.save(any(User.class))).thenAnswer(inv -&gt; {
-            User u = inv.getArgument(0);
-            u.setId(1L);
-            return u;
-        });
+ // ── Happy Path ──────────────────────────────
+ @Test
+ @DisplayName("يلازم ينشئ يوزر لو الإيميل مش موجود")
+ void createUser_ShouldSucceed_WhenEmailNotExists() {
+ // Arrange
+ CreateUserRequest request = new CreateUserRequest("أحمد", "ahmed@test.com");
+ when(userRepository.existsByEmail("ahmed@test.com")).thenReturn(false);
+ when(userRepository.save(any(User.class))).thenAnswer(inv -&gt; {
+ User u = inv.getArgument(0);
+ u.setId(1L);
+ return u;
+ });
 
-        // Act
-        UserDto result = userService.create(request);
+ // Act
+ UserDto result = userService.create(request);
 
-        // Assert
-        assertThat(result.getId()).isEqualTo(1L);
-        assertThat(result.getEmail()).isEqualTo("ahmed@test.com");
-        verify(userRepository).save(any(User.class));  // تأكد إن save اتسمع
-    }
+ // Assert
+ assertThat(result.getId()).isEqualTo(1L);
+ assertThat(result.getEmail()).isEqualTo("ahmed@test.com");
+ verify(userRepository).save(any(User.class)); // تأكد إن save اتسمع
+ }
 
-    // ── Edge Case ────────────────────────────────
-    @Test
-    @DisplayName("يلازم يرمي Exception لو الإيميل موجود")
-    void createUser_ShouldThrow_WhenEmailExists() {
-        // Arrange
-        when(userRepository.existsByEmail(any())).thenReturn(true);
+ // ── Edge Case ────────────────────────────────
+ @Test
+ @DisplayName("يلازم يرمي Exception لو الإيميل موجود")
+ void createUser_ShouldThrow_WhenEmailExists() {
+ // Arrange
+ when(userRepository.existsByEmail(any())).thenReturn(true);
 
-        // Act & Assert
-        assertThatThrownBy(() -&gt; userService.create(new CreateUserRequest("تست", "dup@test.com")))
-            .isInstanceOf(DuplicateEmailException.class);
+ // Act & Assert
+ assertThatThrownBy(() -&gt; userService.create(new CreateUserRequest("تست", "dup@test.com")))
+ .isInstanceOf(DuplicateEmailException.class);
 
-        verify(userRepository, never()).save(any());  // مش المفروض يحفظ
-    }
+ verify(userRepository, never()).save(any()); // مش المفروض يحفظ
+ }
 }</code></pre>
-      </div>
+</div>
 
-      <div class="compare-grid">
-        <div class="callout callout--success" style="margin:0">
-          <div class="callout__icon-col" aria-hidden="true">⚡</div>
-          <div class="callout__body">
-            <div class="callout__title">Unit Testing</div>
-            <p>بنختبر الـ Service Logic لوحده بـ Mockito. سريع جداً — مش بيحتاج سبرينج context ولا داتابيز.</p>
-          </div>
-        </div>
-        <div class="callout callout--info" style="margin:0">
-          <div class="callout__icon-col" aria-hidden="true">🔗</div>
-          <div class="callout__body">
-            <div class="callout__title">Integration Testing</div>
-            <p>بنقوم context كامل بـ <code>@SpringBootTest</code> ونختبر الـ application من أوله لآخره مع داتابيز حقيقية (Testcontainers).</p>
-          </div>
-        </div>
-      </div>
-    </section>
+<div class="compare-grid">
+<div class="callout callout--success" style="margin:0">
+<div class="callout__icon-col" aria-hidden="true"></div>
+<div class="callout__body">
+<div class="callout__title">Unit Testing</div>
+<p>بنختبر الـ Service Logic لوحده بـ Mockito. سريع جداً — مش بيحتاج سبرينج context ولا داتابيز.</p>
+</div>
+</div>
+<div class="callout callout--info" style="margin:0">
+<div class="callout__icon-col" aria-hidden="true"></div>
+<div class="callout__body">
+<div class="callout__title">Integration Testing</div>
+<p>بنقوم context كامل بـ<code>@SpringBootTest</code> ونختبر الـ application من أوله لآخره مع داتابيز حقيقية (Testcontainers).</p>
+</div>
+</div>
+</div>
+</section>
 
-    <!-- ══ 11 — ADVANCED ══ -->
-    <section id="advanced" class="section" aria-labelledby="advanced-title">
-      <div class="section__header">
-        <span class="section__num" aria-label="قسم أحد عشر">11</span>
-        <div class="section__titles">
-          <h2 class="section__h2" id="advanced-title">مواضيع متقدمة</h2>
-          <p class="section__sub">Actuator — Scheduling — Events — AOP — Microservices</p>
-        </div>
-      </div>
+<!-- ══ 11 — ADVANCED ══ -->
+<section id="advanced" class="section" aria-labelledby="advanced-title">
+<div class="section__header">
+<span class="section__num" aria-label="قسم أحد عشر">11</span>
+<div class="section__titles">
+<h2 class="section__h2" id="advanced-title">مواضيع متقدمة</h2>
+<p class="section__sub">Actuator — Scheduling — Events — AOP — Microservices</p>
+</div>
+</div>
 
-      <div class="card-grid" role="list">
-        <article class="card" role="listitem">
-          <div class="card__icon" aria-hidden="true">📊</div>
-          <h3 class="card__title">Spring Boot Actuator</h3>
-          <p class="card__body">"لوحة تحكم" مخفية. تعرف منها: البرنامج شغال ولا لأ (<code>/health</code>)، استهلاك الـ memory، عدد الـ requests وأبطأهم.</p>
-        </article>
-        <article class="card" role="listitem">
-          <div class="card__icon" aria-hidden="true">⏰</div>
-          <h3 class="card__title">Scheduling</h3>
-          <p class="card__body">تشغيل tasks بشكل دوري — Cron expression أو fixed delay. مثل إرسال emails يومية أو تنظيف الداتابيز.</p>
-        </article>
-        <article class="card" role="listitem">
-          <div class="card__icon" aria-hidden="true">📡</div>
-          <h3 class="card__title">Application Events</h3>
-          <p class="card__body">نظام Pub/Sub داخلي. component بينشر Event وواحد تاني بيستمعه بـ <code>@EventListener</code> بدون coupling مباشر.</p>
-        </article>
-        <article class="card" role="listitem">
-          <div class="card__icon" aria-hidden="true">✂️</div>
-          <h3 class="card__title">Spring AOP</h3>
-          <p class="card__body">بتحط كود تلقائياً قبل أو بعد methods (Logging، Caching، Metrics) من غير ما تلمس الـ methods دي.</p>
-        </article>
-        <article class="card" role="listitem">
-          <div class="card__icon" aria-hidden="true">⚡</div>
-          <h3 class="card__title">WebFlux (Reactive)</h3>
-          <p class="card__body">للتطبيقات اللي عندها concurrent requests كتير جداً. Non-blocking I/O يعني Thread واحد بيخدم ألاف الـ requests.</p>
-        </article>
-        <article class="card" role="listitem">
-          <div class="card__icon" aria-hidden="true">☁️</div>
-          <h3 class="card__title">Spring Cloud</h3>
-          <p class="card__body">Service Discovery (Eureka)، API Gateway، Config Server، Circuit Breaker (Resilience4j) للـ Microservices.</p>
-        </article>
-      </div>
+<div class="card-grid" role="list">
+<article class="card" role="listitem">
+<div class="card__icon" aria-hidden="true"></div>
+<h3 class="card__title">Spring Boot Actuator</h3>
+<p class="card__body">"لوحة تحكم" مخفية. تعرف منها: البرنامج شغال ولا لأ (<code>/health</code>)، استهلاك الـ memory، عدد الـ requests وأبطأهم.</p>
+</article>
+<article class="card" role="listitem">
+<div class="card__icon" aria-hidden="true">⏰</div>
+<h3 class="card__title">Scheduling</h3>
+<p class="card__body">تشغيل tasks بشكل دوري — Cron expression أو fixed delay. مثل إرسال emails يومية أو تنظيف الداتابيز.</p>
+</article>
+<article class="card" role="listitem">
+<div class="card__icon" aria-hidden="true"></div>
+<h3 class="card__title">Application Events</h3>
+<p class="card__body">نظام Pub/Sub داخلي. component بينشر Event وواحد تاني بيستمعه بـ<code>@EventListener</code> بدون coupling مباشر.</p>
+</article>
+<article class="card" role="listitem">
+<div class="card__icon" aria-hidden="true"></div>
+<h3 class="card__title">Spring AOP</h3>
+<p class="card__body">بتحط كود تلقائياً قبل أو بعد methods (Logging، Caching، Metrics) من غير ما تلمس الـ methods دي.</p>
+</article>
+<article class="card" role="listitem">
+<div class="card__icon" aria-hidden="true"></div>
+<h3 class="card__title">WebFlux (Reactive)</h3>
+<p class="card__body">للتطبيقات اللي عندها concurrent requests كتير جداً. Non-blocking I/O يعني Thread واحد بيخدم ألاف الـ requests.</p>
+</article>
+<article class="card" role="listitem">
+<div class="card__icon" aria-hidden="true"></div>
+<h3 class="card__title">Spring Cloud</h3>
+<p class="card__body">Service Discovery (Eureka)، API Gateway، Config Server، Circuit Breaker (Resilience4j) للـ Microservices.</p>
+</article>
+</div>
 
-      <div class="code-block" role="region" aria-label="مثال: Scheduling و Events">
-        <div class="code-block__header">
-          <div class="code-block__dots" aria-hidden="true">
-            <span class="code-block__dot code-block__dot--red"></span>
-            <span class="code-block__dot code-block__dot--amber"></span>
-            <span class="code-block__dot code-block__dot--green"></span>
-          </div>
-          <span class="code-block__lang">Java — Scheduling + Application Events</span>
-          <button class="code-block__copy" aria-label="نسخ الكود">📋 نسخ</button>
-        </div>
-        <pre><code class="language-java">// ════ Scheduling ════
+<div class="code-block" role="region" aria-label="مثال: Scheduling و Events">
+<div class="code-block__header">
+<div class="code-block__dots" aria-hidden="true">
+<span class="code-block__dot code-block__dot--red"></span>
+<span class="code-block__dot code-block__dot--amber"></span>
+<span class="code-block__dot code-block__dot--green"></span>
+</div>
+<span class="code-block__lang">Java — Scheduling + Application Events</span>
+<button class="code-block__copy" aria-label="نسخ الكود"> نسخ</button>
+</div>
+<pre><code class="language-java">// ════ Scheduling ════
 @Service
 @Slf4j
 public class ReportScheduler {
 
-    private final ReportService reportService;
+ private final ReportService reportService;
 
-    @Scheduled(cron = "0 0 8 * * MON-FRI")  // كل يوم أسبوعي الساعة 8 الصبح
-    public void sendDailyReport() {
-        log.info("Sending daily report at {}", LocalDateTime.now());
-        reportService.generateAndSend();
-    }
+ @Scheduled(cron = "0 0 8 * * MON-FRI") // كل يوم أسبوعي الساعة 8 الصبح
+ public void sendDailyReport() {
+ log.info("Sending daily report at {}", LocalDateTime.now());
+ reportService.generateAndSend();
+ }
 
-    @Scheduled(fixedDelay = 300_000)  // كل 5 دقايق بعد انتهاء الـ execution
-    public void cleanupTempFiles() {
-        reportService.cleanupOldFiles(Duration.ofHours(24));
-    }
+ @Scheduled(fixedDelay = 300_000) // كل 5 دقايق بعد انتهاء الـ execution
+ public void cleanupTempFiles() {
+ reportService.cleanupOldFiles(Duration.ofHours(24));
+ }
 }
 
 // ════ Application Events ════
@@ -2165,298 +2172,298 @@ public record UserRegisteredEvent(User user, Instant occurredAt) {}
 // 2. نشر الـ Event من الـ Service
 @Service
 public class AuthService {
-    private final ApplicationEventPublisher eventPublisher;
+ private final ApplicationEventPublisher eventPublisher;
 
-    public User register(RegisterRequest req) {
-        User user = // ... إنشاء اليوزر
-        eventPublisher.publishEvent(new UserRegisteredEvent(user, Instant.now()));
-        return user;
-    }
+ public User register(RegisterRequest req) {
+ User user = // ... إنشاء اليوزر
+ eventPublisher.publishEvent(new UserRegisteredEvent(user, Instant.now()));
+ return user;
+ }
 }
 
 // 3. الاستماع للـ Event — بدون coupling مباشر
 @Component
 public class WelcomeEmailListener {
 
-    @EventListener
-    @Async  // بيشتغل في thread منفصل
-    public void onUserRegistered(UserRegisteredEvent event) {
-        emailService.sendWelcome(event.user().getEmail());
-    }
+ @EventListener
+ @Async // بيشتغل في thread منفصل
+ public void onUserRegistered(UserRegisteredEvent event) {
+ emailService.sendWelcome(event.user().getEmail());
+ }
 }</code></pre>
-      </div>
-    </section>
+</div>
+</section>
 
-    <!-- ══ 12 — BEST PRACTICES ══ -->
-    <section id="best" class="section" aria-labelledby="best-title">
-      <div class="section__header">
-        <span class="section__num" aria-label="قسم اثني عشر">12</span>
-        <div class="section__titles">
-          <h2 class="section__h2" id="best-title">عادات المبرمج الشاطر</h2>
-          <p class="section__sub">Clean Code — Architecture — Error Handling — Logging</p>
-        </div>
-      </div>
+<!-- ══ 12 — BEST PRACTICES ══ -->
+<section id="best" class="section" aria-labelledby="best-title">
+<div class="section__header">
+<span class="section__num" aria-label="قسم اثني عشر">12</span>
+<div class="section__titles">
+<h2 class="section__h2" id="best-title">عادات المبرمج الشاطر</h2>
+<p class="section__sub">Clean Code — Architecture — Error Handling — Logging</p>
+</div>
+</div>
 
-      <div class="callout callout--success">
-        <div class="callout__icon-col" aria-hidden="true">📁</div>
-        <div class="callout__body">
-          <div class="callout__title">Package Structure — بنية المشروع</div>
-          <ul>
-            <li><code>controller/</code> — استقبال الـ requests بس، صفر لوجيك</li>
-            <li><code>service/</code> — هنا <em>كل</em> اللوجيك والـ business rules</li>
-            <li><code>repository/</code> — التعامل مع الداتابيز فقط</li>
-            <li><code>dto/</code> — Data Transfer Objects — ماتعرضش الـ Entity</li>
-            <li><code>domain/</code> أو <code>model/</code> — الـ Entities والـ Value Objects</li>
-            <li><code>exception/</code> — Custom Exceptions والـ Global Handler</li>
-            <li><code>config/</code> — Security وBeans وإعدادات تانية</li>
-          </ul>
-        </div>
-      </div>
+<div class="callout callout--success">
+<div class="callout__icon-col" aria-hidden="true"></div>
+<div class="callout__body">
+<div class="callout__title">Package Structure — بنية المشروع</div>
+<ul>
+<li><code>controller/</code> — استقبال الـ requests بس، صفر لوجيك</li>
+<li><code>service/</code> — هنا<em>كل</em> اللوجيك والـ business rules</li>
+<li><code>repository/</code> — التعامل مع الداتابيز فقط</li>
+<li><code>dto/</code> — Data Transfer Objects — ماتعرضش الـ Entity</li>
+<li><code>domain/</code> أو<code>model/</code> — الـ Entities والـ Value Objects</li>
+<li><code>exception/</code> — Custom Exceptions والـ Global Handler</li>
+<li><code>config/</code> — Security وBeans وإعدادات تانية</li>
+</ul>
+</div>
+</div>
 
-      <div class="code-block" role="region" aria-label="مثال: Global Exception Handler">
-        <div class="code-block__header">
-          <div class="code-block__dots" aria-hidden="true">
-            <span class="code-block__dot code-block__dot--red"></span>
-            <span class="code-block__dot code-block__dot--amber"></span>
-            <span class="code-block__dot code-block__dot--green"></span>
-          </div>
-          <span class="code-block__lang">Java — Global Exception Handler</span>
-          <button class="code-block__copy" aria-label="نسخ الكود">📋 نسخ</button>
-        </div>
-        <pre><code class="language-java">// مكان واحد لكل الأخطاء — أحسن من try/catch في كل Controller
+<div class="code-block" role="region" aria-label="مثال: Global Exception Handler">
+<div class="code-block__header">
+<div class="code-block__dots" aria-hidden="true">
+<span class="code-block__dot code-block__dot--red"></span>
+<span class="code-block__dot code-block__dot--amber"></span>
+<span class="code-block__dot code-block__dot--green"></span>
+</div>
+<span class="code-block__lang">Java — Global Exception Handler</span>
+<button class="code-block__copy" aria-label="نسخ الكود"> نسخ</button>
+</div>
+<pre><code class="language-java">// مكان واحد لكل الأخطاء — أحسن من try/catch في كل Controller
 @RestControllerAdvice
 @Slf4j
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(ResourceNotFoundException.class)
-    public ResponseEntity&lt;ErrorResponse&gt; handleNotFound(ResourceNotFoundException ex) {
-        log.warn("Resource not found: {}", ex.getMessage());
-        return ResponseEntity.status(HttpStatus.NOT_FOUND)
-            .body(new ErrorResponse("NOT_FOUND", ex.getMessage()));
-    }
+ @ExceptionHandler(ResourceNotFoundException.class)
+ public ResponseEntity&lt;ErrorResponse&gt; handleNotFound(ResourceNotFoundException ex) {
+ log.warn("Resource not found: {}", ex.getMessage());
+ return ResponseEntity.status(HttpStatus.NOT_FOUND)
+ .body(new ErrorResponse("NOT_FOUND", ex.getMessage()));
+ }
 
-    @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity&lt;ErrorResponse&gt; handleValidation(MethodArgumentNotValidException ex) {
-        List&lt;String&gt; errors = ex.getBindingResult().getFieldErrors()
-            .stream()
-            .map(e -&gt; e.getField() + ": " + e.getDefaultMessage())
-            .toList();
-        return ResponseEntity.badRequest()
-            .body(new ErrorResponse("VALIDATION_FAILED", errors.toString()));
-    }
+ @ExceptionHandler(MethodArgumentNotValidException.class)
+ public ResponseEntity&lt;ErrorResponse&gt; handleValidation(MethodArgumentNotValidException ex) {
+ List&lt;String&gt; errors = ex.getBindingResult().getFieldErrors()
+ .stream()
+ .map(e -&gt; e.getField() + ": " + e.getDefaultMessage())
+ .toList();
+ return ResponseEntity.badRequest()
+ .body(new ErrorResponse("VALIDATION_FAILED", errors.toString()));
+ }
 
-    @ExceptionHandler(Exception.class)
-    public ResponseEntity&lt;ErrorResponse&gt; handleGeneral(Exception ex) {
-        log.error("Unexpected error", ex);  // SLF4J — مش System.out.println!
-        return ResponseEntity.internalServerError()
-            .body(new ErrorResponse("INTERNAL_ERROR", "حصل خطأ غير متوقع"));
-    }
+ @ExceptionHandler(Exception.class)
+ public ResponseEntity&lt;ErrorResponse&gt; handleGeneral(Exception ex) {
+ log.error("Unexpected error", ex); // SLF4J — مش System.out.println!
+ return ResponseEntity.internalServerError()
+ .body(new ErrorResponse("INTERNAL_ERROR", "حصل خطأ غير متوقع"));
+ }
 }
 
 // Error Response DTO
 public record ErrorResponse(String code, String message) {}</code></pre>
-      </div>
+</div>
 
-      <div class="compare-grid" style="margin-top:4px">
-        <div class="callout callout--info" style="margin:0">
-          <div class="callout__icon-col" aria-hidden="true">📝</div>
-          <div class="callout__body">
-            <div class="callout__title">Logging الصح</div>
-            <p>استخدم <strong>SLF4J</strong> مع <strong>Logback</strong> — أو Lombok's <code>@Slf4j</code>. الـ levels: <code>DEBUG</code> للـ dev، <code>WARN/ERROR</code> للـ prod.</p>
-            <p>انسى <code>System.out.println</code> نهائياً في production code.</p>
-          </div>
-        </div>
-        <div class="callout callout--warning" style="margin:0">
-          <div class="callout__icon-col" aria-hidden="true">🔐</div>
-          <div class="callout__body">
-            <div class="callout__title">لا تعمل Hardcode أبداً</div>
-            <p>Credentials والـ Secrets دايماً في Environment Variables أو <strong>HashiCorp Vault</strong> أو AWS Secrets Manager.</p>
-          </div>
-        </div>
-        <div class="callout callout--success" style="margin:0">
-          <div class="callout__icon-col" aria-hidden="true">🧪</div>
-          <div class="callout__body">
-            <div class="callout__title">اكتب Tests</div>
-            <p>Target إن الـ Code Coverage يوصل <strong>80%+</strong> على الـ Service layer. الـ tests بتوفر وقت في الـ maintenance بعدين.</p>
-          </div>
-        </div>
-        <div class="callout callout--tip" style="margin:0">
-          <div class="callout__icon-col" aria-hidden="true">📦</div>
-          <div class="callout__body">
-            <div class="callout__title">DTOs دايماً</div>
-            <p>متعرضش الـ JPA Entity مباشرة في الـ API. استخدم DTOs عشان تتحكم في اللي بيتبعت وتحمي الـ internal structure.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+<div class="compare-grid" style="margin-top:4px">
+<div class="callout callout--info" style="margin:0">
+<div class="callout__icon-col" aria-hidden="true"></div>
+<div class="callout__body">
+<div class="callout__title">Logging الصح</div>
+<p>استخدم<strong>SLF4J</strong> مع<strong>Logback</strong> — أو Lombok's<code>@Slf4j</code>. الـ levels:<code>DEBUG</code> للـ dev،<code>WARN/ERROR</code> للـ prod.</p>
+<p>انسى<code>System.out.println</code> نهائياً في production code.</p>
+</div>
+</div>
+<div class="callout callout--warning" style="margin:0">
+<div class="callout__icon-col" aria-hidden="true"></div>
+<div class="callout__body">
+<div class="callout__title">لا تعمل Hardcode أبداً</div>
+<p>Credentials والـ Secrets دايماً في Environment Variables أو<strong>HashiCorp Vault</strong> أو AWS Secrets Manager.</p>
+</div>
+</div>
+<div class="callout callout--success" style="margin:0">
+<div class="callout__icon-col" aria-hidden="true"></div>
+<div class="callout__body">
+<div class="callout__title">اكتب Tests</div>
+<p>Target إن الـ Code Coverage يوصل<strong>80%+</strong> على الـ Service layer. الـ tests بتوفر وقت في الـ maintenance بعدين.</p>
+</div>
+</div>
+<div class="callout callout--tip" style="margin:0">
+<div class="callout__icon-col" aria-hidden="true"></div>
+<div class="callout__body">
+<div class="callout__title">DTOs دايماً</div>
+<p>متعرضش الـ JPA Entity مباشرة في الـ API. استخدم DTOs عشان تتحكم في اللي بيتبعت وتحمي الـ internal structure.</p>
+</div>
+</div>
+</div>
+</section>
 
-    <!-- FOOTER -->
-    <footer class="page-footer" role="contentinfo">
-      <span class="page-footer__emoji" aria-hidden="true">☕</span>
-      <p><strong>تم الانتهاء بنجاح!</strong></p>
-      <p>برمج بشغف وبحُب، والأساسيات هي أهم حاجة دايماً.</p>
-      <p style="margin-top:8px;font-size:.78rem;opacity:.6">Spring Boot 3.x · Java 17+ · 2024</p>
-    </footer>
+<!-- FOOTER -->
+<footer class="page-footer" role="contentinfo">
+<span class="page-footer__emoji" aria-hidden="true"></span>
+<p><strong>تم الانتهاء بنجاح!</strong></p>
+<p>برمج بشغف وبحُب، والأساسيات هي أهم حاجة دايماً.</p>
+<p style="margin-top:8px;font-size:.78rem;opacity:.6">Spring Boot 3.x · Java 17+ · 2024</p>
+</footer>
 
-  </main><!-- /main -->
+</main><!-- /main -->
 
-  <!-- Prism.js -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-yaml.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-xml-doc.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+<!-- Prism.js -->
+<script src="assets/vendor/prism.min.js"></script>
+<script src="assets/vendor/prism-java.min.js"></script>
+<script src="assets/vendor/prism-yaml.min.js"></script>
+<script src="assets/vendor/prism-xml-doc.min.js"></script>
+<script src="assets/vendor/prism-markup.min.js"></script>
 
-  <script>
-    'use strict';
+<script>
+ 'use strict';
 
-    /* ─── Theme ─── */
-    (function initTheme() {
-      const btn   = document.getElementById('themeToggle');
-      const icon  = document.getElementById('themeIcon');
-      const label = document.getElementById('themeLabel');
-      // Default: dark (no data-theme = dark)
-      let isLight = false;
+ /* ─── Theme ─── */
+ (function initTheme() {
+ const btn = document.getElementById('themeToggle');
+ const icon = document.getElementById('themeIcon');
+ const label = document.getElementById('themeLabel');
+ // Default: dark (no data-theme = dark)
+ let isLight = false;
 
-      btn.addEventListener('click', () => {
-        isLight = !isLight;
-        document.documentElement.setAttribute('data-theme', isLight ? 'light' : '');
-        icon.textContent  = isLight ? '🌙' : '☀️';
-        label.textContent = isLight ? 'الوضع الداكن' : 'الوضع الفاتح';
-        btn.setAttribute('aria-label', isLight ? 'التبديل للوضع الداكن' : 'التبديل للوضع الفاتح');
-      });
-    })();
+ btn.addEventListener('click', () => {
+ isLight = !isLight;
+ document.documentElement.setAttribute('data-theme', isLight ? 'light' : '');
+ icon.textContent = isLight ? '' : '';
+ label.textContent = isLight ? 'الوضع الداكن' : 'الوضع الفاتح';
+ btn.setAttribute('aria-label', isLight ? 'التبديل للوضع الداكن' : 'التبديل للوضع الفاتح');
+ });
+ })();
 
-    /* ─── Mobile sidebar ─── */
-    (function initMobile() {
-      const toggle  = document.getElementById('mobileToggle');
-      const sidebar = document.getElementById('sidebar');
-      const overlay = document.getElementById('overlay');
+ /* ─── Mobile sidebar ─── */
+ (function initMobile() {
+ const toggle = document.getElementById('mobileToggle');
+ const sidebar = document.getElementById('sidebar');
+ const overlay = document.getElementById('overlay');
 
-      function open() {
-        sidebar.classList.add('is-open');
-        overlay.classList.add('is-visible');
-        overlay.setAttribute('aria-hidden', 'false');
-        toggle.setAttribute('aria-expanded', 'true');
-        toggle.textContent = '✕';
-        document.body.style.overflow = 'hidden';
-      }
+ function open() {
+ sidebar.classList.add('is-open');
+ overlay.classList.add('is-visible');
+ overlay.setAttribute('aria-hidden', 'false');
+ toggle.setAttribute('aria-expanded', 'true');
+ toggle.textContent = '';
+ document.body.style.overflow = 'hidden';
+ }
 
-      function close() {
-        sidebar.classList.remove('is-open');
-        overlay.classList.remove('is-visible');
-        overlay.setAttribute('aria-hidden', 'true');
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.textContent = '☰';
-        document.body.style.overflow = '';
-      }
+ function close() {
+ sidebar.classList.remove('is-open');
+ overlay.classList.remove('is-visible');
+ overlay.setAttribute('aria-hidden', 'true');
+ toggle.setAttribute('aria-expanded', 'false');
+ toggle.textContent = '';
+ document.body.style.overflow = '';
+ }
 
-      toggle.addEventListener('click', () =>
-        sidebar.classList.contains('is-open') ? close() : open()
-      );
+ toggle.addEventListener('click', () =>
+ sidebar.classList.contains('is-open') ? close() : open()
+ );
 
-      overlay.addEventListener('click', close);
+ overlay.addEventListener('click', close);
 
-      // Close on nav link click (mobile)
-      document.querySelectorAll('.nav__link').forEach(link => {
-        link.addEventListener('click', () => {
-          if (window.innerWidth <= 900) close();
-        });
-      });
+ // Close on nav link click (mobile)
+ document.querySelectorAll('.nav__link').forEach(link => {
+ link.addEventListener('click', () => {
+ if (window.innerWidth<= 900) close();
+ });
+ });
 
-      // Keyboard: Escape closes
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && sidebar.classList.contains('is-open')) close();
-      });
-    })();
+ // Keyboard: Escape closes
+ document.addEventListener('keydown', e => {
+ if (e.key === 'Escape' && sidebar.classList.contains('is-open')) close();
+ });
+ })();
 
-    /* ─── Active nav + read progress ─── */
-    (function initScroll() {
-      const sections   = document.querySelectorAll('.section[id]');
-      const navLinks   = document.querySelectorAll('.nav__link');
-      const progressBar = document.getElementById('progressBar');
-      const progressEl  = progressBar.parentElement;
-      let ticking = false;
+ /* ─── Active nav + read progress ─── */
+ (function initScroll() {
+ const sections = document.querySelectorAll('.section[id]');
+ const navLinks = document.querySelectorAll('.nav__link');
+ const progressBar = document.getElementById('progressBar');
+ const progressEl = progressBar.parentElement;
+ let ticking = false;
 
-      function onScroll() {
-        if (!ticking) {
-          requestAnimationFrame(() => {
-            // Progress bar
-            const docH = document.documentElement.scrollHeight - window.innerHeight;
-            const pct  = docH > 0 ? Math.round((window.scrollY / docH) * 100) : 0;
-            progressBar.style.width = pct + '%';
-            progressEl.setAttribute('aria-valuenow', pct);
+ function onScroll() {
+ if (!ticking) {
+ requestAnimationFrame(() => {
+ // Progress bar
+ const docH = document.documentElement.scrollHeight - window.innerHeight;
+ const pct = docH > 0 ? Math.round((window.scrollY / docH) * 100) : 0;
+ progressBar.style.width = pct + '%';
+ progressEl.setAttribute('aria-valuenow', pct);
 
-            // Active section
-            let current = '';
-            sections.forEach(s => {
-              if (window.scrollY >= s.offsetTop - 260) current = s.id;
-            });
+ // Active section
+ let current = '';
+ sections.forEach(s => {
+ if (window.scrollY >= s.offsetTop - 260) current = s.id;
+ });
 
-            navLinks.forEach(link => {
-              const matches = link.getAttribute('href') === '#' + current;
-              link.classList.toggle('is-active', matches);
-              link.setAttribute('aria-current', matches ? 'true' : 'false');
-            });
+ navLinks.forEach(link => {
+ const matches = link.getAttribute('href') === '#' + current;
+ link.classList.toggle('is-active', matches);
+ link.setAttribute('aria-current', matches ? 'true' : 'false');
+ });
 
-            ticking = false;
-          });
-          ticking = true;
-        }
-      }
+ ticking = false;
+ });
+ ticking = true;
+ }
+ }
 
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll(); // run once on load
-    })();
+ window.addEventListener('scroll', onScroll, { passive: true });
+ onScroll(); // run once on load
+ })();
 
-    /* ─── Section reveal ─── */
-    (function initReveal() {
-      const opts = { threshold: 0.07, rootMargin: '0px 0px -40px 0px' };
-      const obs  = new IntersectionObserver(entries => {
-        entries.forEach(e => {
-          if (e.isIntersecting) {
-            e.target.classList.add('is-visible');
-            obs.unobserve(e.target); // only once
-          }
-        });
-      }, opts);
+ /* ─── Section reveal ─── */
+ (function initReveal() {
+ const opts = { threshold: 0.07, rootMargin: '0px 0px -40px 0px' };
+ const obs = new IntersectionObserver(entries => {
+ entries.forEach(e => {
+ if (e.isIntersecting) {
+ e.target.classList.add('is-visible');
+ obs.unobserve(e.target); // only once
+ }
+ });
+ }, opts);
 
-      document.querySelectorAll('.section').forEach(s => obs.observe(s));
-    })();
+ document.querySelectorAll('.section').forEach(s => obs.observe(s));
+ })();
 
-    /* ─── Copy code buttons ─── */
-    (function initCopy() {
-      document.querySelectorAll('.code-block__copy').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          const codeEl = btn.closest('.code-block').querySelector('code');
-          const text   = codeEl.innerText;
+ /* ─── Copy code buttons ─── */
+ (function initCopy() {
+ document.querySelectorAll('.code-block__copy').forEach(btn => {
+ btn.addEventListener('click', async () => {
+ const codeEl = btn.closest('.code-block').querySelector('code');
+ const text = codeEl.innerText;
 
-          try {
-            await navigator.clipboard.writeText(text);
-            btn.textContent = '✅ تم النسخ';
-            btn.classList.add('is-copied');
-            btn.setAttribute('aria-label', 'تم نسخ الكود');
-          } catch {
-            // Fallback for browsers without clipboard API
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.style.cssText = 'position:fixed;opacity:0';
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-            btn.textContent = '✅ تم';
-            btn.classList.add('is-copied');
-          }
+ try {
+ await navigator.clipboard.writeText(text);
+ btn.textContent = ' تم النسخ';
+ btn.classList.add('is-copied');
+ btn.setAttribute('aria-label', 'تم نسخ الكود');
+ } catch {
+ // Fallback for browsers without clipboard API
+ const ta = document.createElement('textarea');
+ ta.value = text;
+ ta.style.cssText = 'position:fixed;opacity:0';
+ document.body.appendChild(ta);
+ ta.select();
+ document.execCommand('copy');
+ document.body.removeChild(ta);
+ btn.textContent = ' تم';
+ btn.classList.add('is-copied');
+ }
 
-          setTimeout(() => {
-            btn.textContent = '📋 نسخ';
-            btn.classList.remove('is-copied');
-            btn.setAttribute('aria-label', 'نسخ الكود');
-          }, 2500);
-        });
-      });
-    })();
-  </script>
+ setTimeout(() => {
+ btn.textContent = ' نسخ';
+ btn.classList.remove('is-copied');
+ btn.setAttribute('aria-label', 'نسخ الكود');
+ }, 2500);
+ });
+ });
+ })();
+</script>
 </body>
 </html>

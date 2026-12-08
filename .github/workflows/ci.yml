@@ -47,8 +47,14 @@ jobs:
       - name: Run it and wait for the health check
         run: |
           docker run -d --name site -p 8080:8080 site:ci
-          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8080/healthz && break || sleep 1; done
-          docker inspect --format '{{.State.Health.Status}}' site | tee /tmp/health
-          test "$(cat /tmp/health)" = healthy
+          for i in $(seq 1 60); do
+            status=$(docker inspect --format '{{.State.Health.Status}}' site 2>/dev/null || echo missing)
+            echo "health: $status"
+            [ "$status" = healthy ] && exit 0
+            [ "$status" = unhealthy ] && exit 1
+            sleep 2
+          done
+          echo "the container never reported healthy"
+          exit 1
       - if: always()
         run: docker logs site || true

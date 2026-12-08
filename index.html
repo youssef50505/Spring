@@ -408,7 +408,8 @@
  MAIN LAYOUT
  ══════════════════════════════════════════ */
  .main {
- margin-right: var(--sidebar-w);
+ /* logical, so the layout follows dir="rtl" instead of assuming a side */
+ margin-inline-start: var(--sidebar-w);
  padding: 0 clamp(18px, 5vw, 64px) 100px;
  position: relative;
  z-index: 1;
@@ -613,8 +614,8 @@
 
  .section ul,
  .section ol {
- padding-right: 20px;
- padding-left: 0;
+ padding-inline-start: 20px;
+ padding-inline-end: 0;
  margin-bottom: 18px;
  }
 

@@ -18,4 +18,4 @@
 
 افتح `index.html` في المتصفح.
 
-مترخّص MIT، شوف `LICENSE`.
+مترخّص MIT، © 2026 Youssef Hassan. شوف `LICENSE`.
